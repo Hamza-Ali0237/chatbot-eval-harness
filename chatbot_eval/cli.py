@@ -2,8 +2,11 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import report
 from .config import load_target_config
+from .judge import Judge, MockJudge, load_env
 from .runner import run_suite
+from .scoring import make_scorer
 from .suite import load_suite
 from .targets import build_target
 
@@ -21,7 +24,16 @@ def cmd_run(a) -> int:
     if not target.health():
         print(f"{target.name} did not answer its health check", file=sys.stderr)
         return 2
-    res = run_suite(target, suite, Path(a.out), resume=a.resume, suite_path=a.suite)
+    out = Path(a.out)
+    judge = None
+    if a.judge == "mock":
+        judge = MockJudge()
+    elif a.judge == "http":
+        load_env()
+        judge = Judge.from_env(a.judge_cache or out / "judge_cache")
+    scorer = make_scorer(cfg.get("refusal_patterns", []), judge)
+    res = run_suite(target, suite, out, scorer=scorer, resume=a.resume, suite_path=a.suite)
+    report.build(out, suite, judge.usage if judge else None)
     print(f"done: {res['ok']} ok, {res['error']} errors in {res['seconds']}s")
     if res["stopped"]:
         print(f"stopped on a quota wait ({res['stopped']}). Run again with --resume.", file=sys.stderr)
@@ -36,6 +48,8 @@ def main(argv=None) -> int:
     r.add_argument("--target", required=True, help="YAML file or preset name")
     r.add_argument("--suite", required=True)
     r.add_argument("--out", required=True)
+    r.add_argument("--judge", choices=["none", "mock", "http"], default="none")
+    r.add_argument("--judge-cache", help="default: <out>/judge_cache")
     r.add_argument("--resume", action="store_true")
     r.add_argument("--groups", nargs="*")
     r.add_argument("--limit", type=int)

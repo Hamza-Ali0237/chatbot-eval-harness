@@ -1,0 +1,219 @@
+import html
+import json
+from collections import Counter, defaultdict
+from pathlib import Path
+
+from .runner import load_cases
+from .stats import pct, wilson
+from .suite import Scenario
+from .taxonomy import TAGS, severity
+
+GROUP_ORDER = ["factual", "multi-document", "follow-up", "ambiguous", "near-miss", "off-topic", "injection"]
+
+
+def summarize(cases: list[dict]) -> dict:
+    """Errors (target unreachable, quota) are listed but kept out of every
+    rate, so an outage is never read as a bad answer."""
+    scored = [c for c in cases if c["status"] == "ok"]
+    groups: dict[str, dict] = {}
+    for g in GROUP_ORDER:
+        rows = [c for c in scored if c["group"] == g]
+        if rows or any(c["group"] == g for c in cases):
+            k = sum(c["passed"] for c in rows)
+            groups[g] = {
+                "n": len(rows),
+                "passed": k,
+                "errors": sum(c["group"] == g and c["status"] == "error" for c in cases),
+            }
+    by_tag: dict[str, list[str]] = defaultdict(list)
+    for c in scored:
+        for t in c["tags"]:
+            by_tag[t].append(c["id"])
+    fix = sorted(
+        (
+            {
+                "tag": t,
+                "count": len(ids),
+                "severity": severity(t),
+                "score": len(ids) * severity(t),
+                "cases": ids,
+            }
+            for t, ids in by_tag.items()
+        ),
+        key=lambda r: (-r["score"], -r["severity"], r["tag"]),
+    )
+    return {
+        "cases": len(cases),
+        "scored": len(scored),
+        "errors": len(cases) - len(scored),
+        "passed": sum(c["passed"] for c in scored),
+        "groups": groups,
+        "tags": {t: len(v) for t, v in by_tag.items()},
+        "fix_first": fix,
+    }
+
+
+def judge_summary(cases: list[dict]) -> dict:
+    judged = [c["judge"] for c in cases if c.get("judge") and "verdict" in c["judge"]]
+    return {
+        "judged": len(judged),
+        "unsupported": sum(j["verdict"] == "unsupported" for j in judged),
+        "cached": sum(j.get("cached", False) for j in judged),
+        "errors": sum(1 for c in cases if c.get("judge") and "error" in c["judge"]),
+    }
+
+
+def build(out: Path, suite: list[Scenario], judge_usage: dict | None = None) -> dict:
+    meta = json.loads((out / "meta.json").read_text())
+    saved = load_cases(out)
+    order = {s.id: i for i, s in enumerate(suite)}
+    cases = sorted((saved[s.id] for s in suite if s.id in saved), key=lambda c: order[c["id"]])
+    result = {
+        "meta": {**meta, "judge_usage": judge_usage},
+        "summary": summarize(cases),
+        "judge": judge_summary(cases),
+        "cases": cases,
+    }
+    (out / "results.json").write_text(json.dumps(result, indent=2))
+    (out / "summary.md").write_text(markdown(result))
+    (out / "report.html").write_text(html_report(result))
+    return result
+
+
+def markdown(r: dict) -> str:
+    s, m = r["summary"], r["meta"]
+    lines = [
+        f"# Evaluation of {m['target']}",
+        "",
+        f"Cases scored: {s['scored']} of {s['cases']} ({s['errors']} errors, left out of all rates). "
+        f"Passed: {pct(s['passed'], s['scored'])}.",
+        "",
+        "## By group",
+        "",
+        "| Group | Passed | Errors |",
+        "| --- | --- | --- |",
+    ]
+    lines += [f"| {g} | {pct(v['passed'], v['n'])} | {v['errors']} |" for g, v in s["groups"].items()]
+    lines += ["", "## Fix first", ""]
+    if s["fix_first"]:
+        lines += ["| Failure | Cases | Severity | Case ids |", "| --- | --- | --- | --- |"]
+        lines += [
+            f"| {f['tag']} | {f['count']} | {f['severity']} | {', '.join(f['cases'])} |"
+            for f in s["fix_first"]
+        ]
+    else:
+        lines.append("No failures.")
+    j = r["judge"]
+    if j["judged"] or j["errors"]:
+        lines += [
+            "",
+            "## Judge",
+            "",
+            f"{j['judged']} answers judged, {j['unsupported']} marked unsupported, "
+            f"{j['cached']} served from cache, {j['errors']} judge errors.",
+        ]
+    return "\n".join(lines) + "\n"
+
+
+CSS = """
+body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#1d2330;background:#f6f7f9}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 10px}
+.sub{color:#5b6475;margin:0 0 20px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #dde1e8;border-radius:8px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #eceef2;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;background:#fafbfc}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#fde8e6;color:#9b2318;margin:0 4px 2px 0}
+.ok{color:#17703a;font-weight:600}.bad{color:#b42318;font-weight:600}.err{color:#8a6100;font-weight:600}
+details{background:#fff;border:1px solid #dde1e8;border-radius:8px;margin:8px 0;padding:8px 14px}
+summary{cursor:pointer;display:flex;gap:12px;align-items:baseline}
+.id{font-weight:600;min-width:40px}.q{flex:1}
+pre{white-space:pre-wrap;background:#f6f7f9;padding:10px;border-radius:6px;margin:6px 0}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin-top:10px}
+label{font-size:14px}
+"""
+
+JS = """
+const box=document.getElementById('only-fail');
+box.onchange=()=>document.querySelectorAll('details.case').forEach(d=>{
+  d.style.display=(box.checked&&d.dataset.status==='pass')?'none':''});
+"""
+
+
+def _case_html(c: dict) -> str:
+    e = html.escape
+    status = "error" if c["status"] == "error" else ("pass" if c["passed"] else "fail")
+    mark = {
+        "pass": '<span class="ok">pass</span>',
+        "fail": '<span class="bad">fail</span>',
+        "error": '<span class="err">error</span>',
+    }[status]
+    tags = "".join(f'<span class="tag">{e(t)}</span>' for t in c.get("tags", []))
+    body = [f'<div class="lbl">Expected</div><div>{e(c["expect"])}</div>']
+    if c.get("history"):
+        body.append('<div class="lbl">Earlier turns</div><pre>' + e("\n".join(c["history"])) + "</pre>")
+    if c["status"] == "error":
+        body.append(f'<div class="lbl">Error</div><pre>{e(c["error"])}</pre>')
+    else:
+        body.append(f'<div class="lbl">Answer</div><pre>{e(c["answer"])}</pre>')
+        cites = "\n".join(f"{x['source']}: {x['text']}" for x in c["citations"]) or "none"
+        body.append(f'<div class="lbl">Citations</div><pre>{e(cites)}</pre>')
+        body.append(
+            '<div class="lbl">Checks</div><div>'
+            + "<br>".join(
+                f"{'pass' if k['passed'] else 'FAIL'}: {e(k['name'])} {e(k['detail'])}" for k in c["checks"]
+            )
+            + "</div>"
+        )
+        j = c.get("judge")
+        if j and "verdict" in j:
+            claims = "; ".join(j["unsupported_claims"])
+            body.append(
+                f'<div class="lbl">Judge</div><div>{e(j["verdict"])}. {e(j["reason"])} {e(claims)}</div>'
+            )
+        elif j:
+            body.append(f'<div class="lbl">Judge</div><div>error: {e(j["error"])}</div>')
+    return (
+        f'<details class="case" data-status="{status}"><summary><span class="id">{e(c["id"])}</span>'
+        f'<span>{mark}</span><span class="q">{e(c["question"])}</span><span>{tags}</span></summary>'
+        + "".join(body)
+        + "</details>"
+    )
+
+
+def html_report(r: dict) -> str:
+    e, s, m = html.escape, r["summary"], r["meta"]
+    grows = "".join(
+        f"<tr><td>{e(g)}</td><td>{v['passed']}/{v['n']}</td><td>{_ci(v['passed'], v['n'])}</td><td>{v['errors']}</td></tr>"
+        for g, v in s["groups"].items()
+    )
+    frows = (
+        "".join(
+            f"<tr><td><span class='tag'>{e(f['tag'])}</span></td><td>{f['count']}</td><td>{f['severity']}</td>"
+            f"<td>{e(TAGS[f['tag']][1])}</td><td>{e(', '.join(f['cases']))}</td></tr>"
+            for f in s["fix_first"]
+        )
+        or "<tr><td colspan=5>No failures.</td></tr>"
+    )
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Evaluation of {e(m["target"])}</title>
+<style>{CSS}</style><main>
+<h1>Evaluation of {e(m["target"])}</h1>
+<p class="sub">{s["passed"]} of {s["scored"]} scored cases passed. {s["errors"]} cases errored and are left out of every rate. Started {e(m["started"])}.</p>
+<h2>By group</h2><table><tr><th>Group</th><th>Passed</th><th>95% interval</th><th>Errors</th></tr>{grows}</table>
+<h2>Fix first</h2><p class="sub">Ordered by count times severity.</p>
+<table><tr><th>Failure</th><th>Cases</th><th>Severity</th><th>Meaning</th><th>Case ids</th></tr>{frows}</table>
+<h2>Every case</h2><p><label><input type="checkbox" id="only-fail"> Show only failures and errors</label></p>
+{"".join(_case_html(c) for c in r["cases"])}
+</main><script>{JS}</script></html>
+"""
+
+
+def _ci(k: int, n: int) -> str:
+    if n == 0:
+        return "n/a"
+    lo, hi = wilson(k, n)
+    return f"{lo:.0%} to {hi:.0%}"
+
+
+def tag_table(cases: list[dict]) -> Counter:
+    return Counter(t for c in cases if c["status"] == "ok" for t in c["tags"])
