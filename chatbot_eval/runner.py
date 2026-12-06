@@ -65,7 +65,9 @@ def _run_case(sc: Scenario, sessions: _Sessions, scorer: Scorer | None) -> dict:
     session = None
     try:
         # Opening the session uploads the documents, which can fail too.
+        t0 = time.monotonic()
         session = sessions.get()
+        rec["setup_seconds"] = round(time.monotonic() - t0, 2)
         for q in sc.history:
             session.ask(q)
         reply = session.ask(sc.question)
