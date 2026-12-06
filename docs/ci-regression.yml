@@ -15,7 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install chatbot-eval-harness   # or: pip install git+https://github.com/Hamza-Ali0237/chatbot-eval-harness
+      # Install from the repository (it needs to be public, or use a token in the URL).
+      - run: pip install git+https://github.com/Hamza-Ali0237/chatbot-eval-harness
 
       # ADJUST: start the chatbot under test and wait for its health check.
       - name: start the chatbot

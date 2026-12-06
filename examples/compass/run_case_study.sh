@@ -21,7 +21,10 @@ run_one() {
     COMPASS_RERANK_THRESHOLD="$threshold" COMPASS_ASK_RATE_MAX=100000 COMPASS_GLOBAL_ASK_RATE_MAX=100000 \
     exec "$PY" -m uvicorn app.main:app --port "$PORT" >"$RUNS/$name.server.log" 2>&1) &
   local pid=$!
-  until curl -sf "http://127.0.0.1:$PORT/health" >/dev/null; do sleep 2; done
+  until curl -sf "http://127.0.0.1:$PORT/health" >/dev/null; do
+    kill -0 "$pid" 2>/dev/null || { tail -n 20 "$RUNS/$name.server.log"; echo "Compass did not start"; exit 1; }
+    sleep 2
+  done
   local resume=""
   [ -f "$RUNS/$name/cases.jsonl" ] && resume="--resume"
   chatbot-eval run --target "$HERE/target.yaml" --suite "$HERE/scenarios.yaml" \

@@ -18,3 +18,5 @@ results/
 CLAUDE.md
 AGENTS.md
 .claude/
+examples/compass/runs/*.server.log
+examples/compass/runs/**/.done

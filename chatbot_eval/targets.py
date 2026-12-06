@@ -131,8 +131,12 @@ class HttpTarget:
         self.name = cfg["name"]
         self.concurrency = cfg.get("concurrency", 1)
         self.isolation = cfg.get("isolation", "shared")
-        docs = Path(cfg["_dir"]) / cfg["documents"]["dir"] if "dir" in cfg["documents"] else None
-        self.files = sorted(p for p in docs.iterdir() if p.is_file()) if docs else []
+        self.files = []
+        if (d := cfg.get("documents")) is not None:
+            folder = Path(cfg["_dir"]) / d["dir"] if "dir" in d else None
+            self.files = sorted(p for p in folder.iterdir() if p.is_file()) if folder else []
+            if not self.files:
+                raise SystemExit("this target uploads documents but documents.dir is not set or is empty")
 
     def open_session(self) -> HttpSession:
         s = HttpSession(self.cfg, self.transport)
@@ -144,8 +148,12 @@ class HttpTarget:
         return s
 
     def health(self) -> bool:
-        with httpx.Client(base_url=self.cfg["base_url"], timeout=10, transport=self.transport) as c:
-            return c.get(self.cfg.get("health", "/health")).status_code == 200
+        # A server that is busy ingesting can be slow to answer, so allow more than a blink.
+        try:
+            with httpx.Client(base_url=self.cfg["base_url"], timeout=30, transport=self.transport) as c:
+                return c.get(self.cfg.get("health", "/health")).status_code == 200
+        except httpx.HTTPError:
+            return False
 
 
 # ---- mock target: an oracle, plus one deliberate fault ----
