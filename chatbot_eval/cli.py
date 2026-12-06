@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from . import calibrate as cal
 from . import compare as cmp
 from . import report
 from .config import load_target_config
@@ -71,6 +72,30 @@ def cmd_check(a) -> int:
     return 0
 
 
+def _runs(items) -> dict:
+    return dict(i.split("=", 1) for i in items)
+
+
+def cmd_calibrate(a) -> int:
+    runs = _runs(a.run)
+    if a.action == "sample":
+        n = cal.sample(runs, a.n, a.seed, Path(a.labels))
+        print(f"wrote {n} answers to {a.labels}. Fill in my_label with supported or unsupported.")
+        return 0
+    r = cal.score(Path(a.labels), runs)
+    if not r["labelled"]:
+        print(f"Judge calibration is pending: 0 of {r['rows']} answers labelled.")
+        return 0
+    print(
+        f"labelled {r['labelled']} of {r['rows']}; agreement {r['agreement']:.0%}; "
+        f"Cohen's kappa {'undefined' if r['kappa'] is None else format(r['kappa'], '.2f')}"
+    )
+    print(json.dumps(r["confusion"], indent=2))
+    if r["unrecognised"]:
+        print("unrecognised labels in: " + ", ".join(r["unrecognised"]), file=sys.stderr)
+    return 0
+
+
 def _limits(p):
     p.add_argument(
         "--max-drop", type=float, default=0.10, help="largest allowed fall in a pass rate (0.10 = 10 points)"
@@ -109,6 +134,15 @@ def main(argv=None) -> int:
     k.add_argument("--candidate", required=True)
     _limits(k)
     k.set_defaults(fn=cmd_check)
+    b = sub.add_parser(
+        "calibrate", help="sample answers for hand labelling, or score the labels against the judge"
+    )
+    b.add_argument("action", choices=["sample", "score"])
+    b.add_argument("--run", action="append", required=True, metavar="NAME=PATH")
+    b.add_argument("--labels", default="labels/judge_calibration.csv")
+    b.add_argument("--n", type=int, default=40)
+    b.add_argument("--seed", type=int, default=1)
+    b.set_defaults(fn=cmd_calibrate)
     a = p.parse_args(argv)
     return a.fn(a)
 
