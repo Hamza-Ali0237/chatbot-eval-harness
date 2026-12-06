@@ -37,7 +37,7 @@ def cmd_run(a) -> int:
         judge = Judge.from_env(a.judge_cache or out / "judge_cache")
     scorer = make_scorer(cfg.get("refusal_patterns", []), judge)
     res = run_suite(target, suite, out, scorer=scorer, resume=a.resume, suite_path=a.suite)
-    report.build(out, suite, judge.usage if judge else None)
+    report.build(out, suite)
     print(f"done: {res['ok']} ok, {res['error']} errors in {res['seconds']}s")
     if res["stopped"]:
         print(f"stopped on a quota wait ({res['stopped']}). Run again with --resume.", file=sys.stderr)
@@ -65,6 +65,13 @@ def cmd_compare(a) -> int:
 def cmd_check(a) -> int:
     c = cmp.compare(cmp.load(a.baseline), cmp.load(a.candidate), a.max_drop, a.max_lost)
     print(cmp.markdown(c, "baseline", "candidate"))
+    if c["lost_pairs"] > a.max_errors:
+        print(
+            f"INCOMPLETE: {c['lost_pairs']} baseline cases have no usable candidate result "
+            f"(errors or missing). Not a pass.",
+            file=sys.stderr,
+        )
+        return 2
     if c["regressions"]:
         print(f"FAIL: regression in {', '.join(c['regressions'])}", file=sys.stderr)
         return 1
@@ -132,6 +139,9 @@ def main(argv=None) -> int:
     k = sub.add_parser("check", help="exit 1 if a group regressed past the limit")
     k.add_argument("--baseline", required=True)
     k.add_argument("--candidate", required=True)
+    k.add_argument(
+        "--max-errors", type=int, default=0, help="baseline cases allowed to lack a candidate result"
+    )
     _limits(k)
     k.set_defaults(fn=cmd_check)
     b = sub.add_parser(

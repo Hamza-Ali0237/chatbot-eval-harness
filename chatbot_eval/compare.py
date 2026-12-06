@@ -2,7 +2,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from .stats import paired_diff, wilson
+from .stats import paired_diff, pct, wilson
 
 
 def load(path: str | Path) -> dict:
@@ -67,6 +67,8 @@ def compare(a: dict, b: dict, max_drop: float = 0.10, max_lost: int | None = Non
             drop > max_drop + 1e-9 or (max_lost is not None and cell["regressed"] - cell["fixed"] > max_lost)
         ):
             flags.append(name)
+    # Baseline cases the candidate run could not answer; a check on such a run proves nothing.
+    out["lost_pairs"] = sum(1 for x in ca.values() if x["status"] == "ok") - len(ids)
     out["limits"] = {"max_drop": max_drop, "max_lost": max_lost}
     out["regressions"] = flags
     return out
@@ -87,7 +89,7 @@ def markdown(c: dict, name_a: str = "A", name_b: str = "B") -> str:
     ]
     for g, x in rows:
         lines.append(
-            f"| {g} | {x['n']} | {x['a_passed']}/{x['n']} | {x['b_passed']}/{x['n']} | {_pp(x['diff'])} | "
+            f"| {g} | {x['n']} | {pct(x['a_passed'], x['n'])} | {pct(x['b_passed'], x['n'])} | {_pp(x['diff'])} | "
             f"{_pp(x['diff_ci'][0])} to {_pp(x['diff_ci'][1])} | {x['fixed']} | {x['regressed']} | "
             f"{'REGRESSED' if g in c['regressions'] else ''} |"
         )

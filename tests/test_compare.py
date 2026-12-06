@@ -86,3 +86,16 @@ def test_check_exit_codes(tmp_path, capsys):
     assert main(["check", "--baseline", str(pa), "--candidate", str(pb)]) == 1
     assert main(["check", "--baseline", str(pa), "--candidate", str(pg)]) == 0
     assert main(["check", "--baseline", str(pa), "--candidate", str(pb), "--max-drop", "0.5"]) == 0
+
+
+def test_markdown_shows_wilson_intervals_for_each_rate():
+    text = C.markdown(C.compare(A, B), "base", "cand")
+    assert "3/3 (100%, 44% to 100%)" in text
+
+
+def test_check_is_not_a_pass_when_the_candidate_run_is_incomplete(tmp_path):
+    pa, pb = tmp_path / "a.json", tmp_path / "b.json"
+    pa.write_text(json.dumps(A))
+    pb.write_text(json.dumps(run(("1", "g", True, "error"), ("2", "g", True, "error"))))
+    assert main(["check", "--baseline", str(pa), "--candidate", str(pb)]) == 2
+    assert main(["check", "--baseline", str(pa), "--candidate", str(pb), "--max-errors", "9"]) == 0
