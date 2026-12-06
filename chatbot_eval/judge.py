@@ -174,17 +174,19 @@ class Judge:
         path = self.cache / f"{self._key(messages)}.json"
         if path.exists():
             self.usage["cache_hits"] += 1
-            return {**json.loads(path.read_text()), "cached": True}
+            return {**json.loads(path.read_text()), "cached": True, "tokens": {"prompt": 0, "completion": 0}}
         body = {"model": self.model, "temperature": 0, "messages": messages, "max_tokens": 1500}
         data = self._post(body)
         verdict = parse_verdict(data["choices"][0]["message"]["content"] or "")
         u = data.get("usage", {})
+        tokens = {"prompt": u.get("prompt_tokens", 0), "completion": u.get("completion_tokens", 0)}
         with self.lock:
-            self.usage["prompt_tokens"] += u.get("prompt_tokens", 0)
-            self.usage["completion_tokens"] += u.get("completion_tokens", 0)
+            self.usage["prompt_tokens"] += tokens["prompt"]
+            self.usage["completion_tokens"] += tokens["completion"]
         verdict.update(rubric=self.version, model=self.model)
         path.write_text(json.dumps(verdict))
-        return {**verdict, "cached": False}
+        # Tokens are saved with the case so totals survive a resumed run.
+        return {**verdict, "cached": False, "tokens": tokens}
 
     def _post(self, body: dict) -> dict:
         for attempt in range(self.max_retries + 1):
