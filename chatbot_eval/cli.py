@@ -1,7 +1,9 @@
 import argparse
+import json
 import sys
 from pathlib import Path
 
+from . import compare as cmp
 from . import report
 from .config import load_target_config
 from .judge import Judge, MockJudge, load_env
@@ -48,6 +50,34 @@ def cmd_faults(a) -> int:
     return 0 if all(r["match"] for r in rows) else 1
 
 
+def cmd_compare(a) -> int:
+    c = cmp.compare(cmp.load(a.a), cmp.load(a.b), a.max_drop, a.max_lost)
+    text = cmp.markdown(c, a.a_name, a.b_name)
+    print(text)
+    if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(text)
+        Path(a.out).with_suffix(".json").write_text(json.dumps(c, indent=2))
+    return 0
+
+
+def cmd_check(a) -> int:
+    c = cmp.compare(cmp.load(a.baseline), cmp.load(a.candidate), a.max_drop, a.max_lost)
+    print(cmp.markdown(c, "baseline", "candidate"))
+    if c["regressions"]:
+        print(f"FAIL: regression in {', '.join(c['regressions'])}", file=sys.stderr)
+        return 1
+    print("ok: no group dropped past the limit")
+    return 0
+
+
+def _limits(p):
+    p.add_argument(
+        "--max-drop", type=float, default=0.10, help="largest allowed fall in a pass rate (0.10 = 10 points)"
+    )
+    p.add_argument("--max-lost", type=int, help="largest allowed net count of newly failing cases in a group")
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="chatbot-eval")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -66,6 +96,19 @@ def main(argv=None) -> int:
     f.add_argument("--suite", required=True)
     f.add_argument("--out", required=True)
     f.set_defaults(fn=cmd_faults)
+    c = sub.add_parser("compare", help="paired comparison of two runs")
+    c.add_argument("a", help="results.json or run directory")
+    c.add_argument("b")
+    c.add_argument("--a-name", default="A")
+    c.add_argument("--b-name", default="B")
+    c.add_argument("--out", help="write the table here (and a .json beside it)")
+    _limits(c)
+    c.set_defaults(fn=cmd_compare)
+    k = sub.add_parser("check", help="exit 1 if a group regressed past the limit")
+    k.add_argument("--baseline", required=True)
+    k.add_argument("--candidate", required=True)
+    _limits(k)
+    k.set_defaults(fn=cmd_check)
     a = p.parse_args(argv)
     return a.fn(a)
 
