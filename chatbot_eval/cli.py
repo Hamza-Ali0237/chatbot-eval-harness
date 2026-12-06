@@ -33,7 +33,6 @@ def cmd_run(a) -> int:
     if a.judge == "mock":
         judge = MockJudge()
     elif a.judge == "http":
-        load_env()
         judge = Judge.from_env(a.judge_cache or out / "judge_cache")
     scorer = make_scorer(cfg.get("refusal_patterns", []), judge)
     res = run_suite(target, suite, out, scorer=scorer, resume=a.resume, suite_path=a.suite)
@@ -111,6 +110,7 @@ def _limits(p):
 
 
 def main(argv=None) -> int:
+    load_env()
     p = argparse.ArgumentParser(prog="chatbot-eval")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run a scenario suite against a target")

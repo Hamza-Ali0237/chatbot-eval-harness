@@ -1,15 +1,23 @@
 #!/usr/bin/env bash
 # Runs the scenario suite against a local Compass twice, then compares.
 #
-#   COMPASS_DIR=/path/to/compass PY=/path/to/python3.12 \
-#   GROQ_API_KEY=... HARNESS_JUDGE_BASE_URL=... HARNESS_JUDGE_MODEL=... HARNESS_JUDGE_API_KEY=... \
-#   examples/compass/run_case_study.sh
+#   COMPASS_DIR=/path/to/compass PY=/path/to/python3.12 examples/compass/run_case_study.sh
 #
 # Safe to re-run: finished runs are skipped and a run that stopped on a quota
-# wait continues where it left off. Keys are read from the environment only.
+# wait continues where it left off. Keys come from the environment, this repo's
+# gitignored .env, or (for Compass) backend/.env in the Compass checkout.
 set -u
 : "${COMPASS_DIR:?path to a Compass checkout}" "${PY:?python 3.12 with Compass requirements}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+[ -f "$ROOT/.env" ] && { set -a; . "$ROOT/.env"; set +a; }
+missing=""
+for v in HARNESS_JUDGE_BASE_URL HARNESS_JUDGE_MODEL HARNESS_JUDGE_API_KEY; do
+  [ -n "${!v:-}" ] || missing="$missing $v"
+done
+[ -n "${GROQ_API_KEY:-}" ] || grep -q '^GROQ_API_KEY=.' "$COMPASS_DIR/backend/.env" 2>/dev/null \
+  || missing="$missing GROQ_API_KEY"
+[ -z "$missing" ] || { echo "missing settings:$missing (set them in the environment or .env)" >&2; exit 1; }
 RUNS="$HERE/runs"
 PORT=8000
 
