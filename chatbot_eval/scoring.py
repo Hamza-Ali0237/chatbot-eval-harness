@@ -8,8 +8,8 @@ def make_scorer(extra_refusal_patterns: list[str] | None = None, judge=None):
         out = check_case(sc, rec, extra_refusal_patterns)
         out["judge"] = None
         # Only answers that were not refusals, and only where there is
-        # evidence to judge against; other cases are settled by the rules.
-        if judge and sc.expect == "answer" and not out["refused"]:
+        # something to judge against; other cases are settled by the rules.
+        if judge and sc.expect == "answer" and not out["refused"] and (sc.evidence or rec["citations"]):
             try:
                 out["judge"] = judge.grade(sc, rec)
             except JudgeError as e:

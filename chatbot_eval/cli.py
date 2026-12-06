@@ -7,6 +7,7 @@ from .config import load_target_config
 from .judge import Judge, MockJudge, load_env
 from .runner import run_suite
 from .scoring import make_scorer
+from .seeded import write as write_faults
 from .suite import load_suite
 from .targets import build_target
 
@@ -41,6 +42,12 @@ def cmd_run(a) -> int:
     return 0
 
 
+def cmd_faults(a) -> int:
+    rows = write_faults(load_suite(a.suite), Path(a.out))
+    print(Path(a.out, "seeded_faults.md").read_text())
+    return 0 if all(r["match"] for r in rows) else 1
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="chatbot-eval")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -55,6 +62,10 @@ def main(argv=None) -> int:
     r.add_argument("--limit", type=int)
     r.add_argument("--fault", help="for the mock target: the fault to seed")
     r.set_defaults(fn=cmd_run)
+    f = sub.add_parser("faults", help="seed known faults into mock chatbots and check the harness flags them")
+    f.add_argument("--suite", required=True)
+    f.add_argument("--out", required=True)
+    f.set_defaults(fn=cmd_faults)
     a = p.parse_args(argv)
     return a.fn(a)
 
