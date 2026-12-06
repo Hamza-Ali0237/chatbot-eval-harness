@@ -25,7 +25,7 @@ include = ["chatbot_eval*"]
 chatbot_eval = ["presets/*.yaml", "rubrics/*.md"]
 
 [tool.ruff]
-line-length = 100
+line-length = 110
 target-version = "py311"
 
 [tool.ruff.lint]
