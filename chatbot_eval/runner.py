@@ -59,6 +59,7 @@ def _run_case(sc: Scenario, sessions: _Sessions, scorer: Scorer | None) -> dict:
         "expect": sc.expect,
         "question": sc.question,
         "history": sc.history,
+        "evidence": sc.evidence,
         "status": "ok",
     }
     session = sessions.get()

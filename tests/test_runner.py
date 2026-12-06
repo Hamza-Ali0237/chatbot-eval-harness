@@ -113,3 +113,8 @@ def test_quota_stop_saves_progress_and_halts(tmp_path):
     assert res["stopped"] == "daily"
     saved = (tmp_path / "cases.jsonl").read_text().splitlines()
     assert [json.loads(x)["id"] for x in saved] == [s.id for s in SUITE[:2]]
+
+
+def test_saved_case_carries_its_evidence_quotes(tmp_path):
+    run_suite(mock(), SUITE[:1], tmp_path, say=lambda m: None)
+    assert load_cases(tmp_path)[SUITE[0].id]["evidence"] == SUITE[0].evidence
