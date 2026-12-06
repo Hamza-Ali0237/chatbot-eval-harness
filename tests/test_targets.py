@@ -131,3 +131,13 @@ def test_compass_preset_loads_and_overrides(tmp_path):
     cfg = load_target_config(f)
     assert cfg["base_url"] == "http://other:9" and cfg["concurrency"] == 3
     assert cfg["ask"]["path"] == "/ask" and cfg["isolation"] == "per_case"
+
+
+def test_raised_max_wait_sleeps_out_a_long_retry_after(no_sleep):
+    calls = iter([429, 200])
+    cfg = {**CFG, "retry": {"max_wait": 2400}}
+    s = session(
+        lambda r: ok() if next(calls) == 200 else httpx.Response(429, headers={"Retry-After": "1631"}), cfg
+    )
+    s.ask("q")
+    assert no_sleep == [1631.0]

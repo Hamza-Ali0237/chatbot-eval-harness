@@ -22,6 +22,8 @@ def cmd_run(a) -> int:
     if a.limit:
         suite = suite[: a.limit]
     cfg = load_target_config(a.target)
+    if a.max_wait is not None:
+        cfg["retry"] = {**cfg.get("retry", {}), "max_wait": a.max_wait}
     if a.fault:
         cfg["fault"] = a.fault
     target = build_target(cfg, suite)
@@ -33,7 +35,10 @@ def cmd_run(a) -> int:
     if a.judge == "mock":
         judge = MockJudge()
     elif a.judge == "http":
-        judge = Judge.from_env(a.judge_cache or out / "judge_cache")
+        judge = Judge.from_env(
+            a.judge_cache or out / "judge_cache",
+            **({"max_wait": a.max_wait} if a.max_wait is not None else {}),
+        )
     scorer = make_scorer(cfg.get("refusal_patterns", []), judge)
     res = run_suite(target, suite, out, scorer=scorer, resume=a.resume, suite_path=a.suite)
     report.build(out, suite)
@@ -120,6 +125,11 @@ def main(argv=None) -> int:
     r.add_argument("--judge", choices=["none", "mock", "http"], default="none")
     r.add_argument("--judge-cache", help="default: <out>/judge_cache")
     r.add_argument("--resume", action="store_true")
+    r.add_argument(
+        "--max-wait",
+        type=float,
+        help="longest rate-limit wait in seconds to sleep out, target and judge (default 600); longer stops the run",
+    )
     r.add_argument("--groups", nargs="*")
     r.add_argument("--limit", type=int)
     r.add_argument("--fault", help="for the mock target: the fault to seed")
