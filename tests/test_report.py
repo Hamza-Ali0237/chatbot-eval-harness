@@ -49,7 +49,7 @@ def test_outputs_are_written_and_html_escapes_answers(tmp_path):
     assert len(data["cases"]) == len(SUITE) and (tmp_path / "summary.md").exists()
     page = (tmp_path / "report.html").read_text()
     assert "<script>alert" not in page and "Fix first" in page
-    assert "—" not in (tmp_path / "summary.md").read_text()
+    assert chr(0x2014) not in (tmp_path / "summary.md").read_text()
 
 
 def test_html_escapes_hostile_answer_text(tmp_path):
