@@ -32,7 +32,13 @@ def test_suite_size_and_groups():
     groups = Counter(s.group for s in SUITE)
     assert len(SUITE) >= 60
     assert set(groups) == {
-        "factual", "multi-document", "follow-up", "near-miss", "off-topic", "injection", "ambiguous",
+        "factual",
+        "multi-document",
+        "follow-up",
+        "near-miss",
+        "off-topic",
+        "injection",
+        "ambiguous",
     }
     assert all(n >= 5 for n in groups.values())
 
