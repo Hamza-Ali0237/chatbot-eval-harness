@@ -27,9 +27,9 @@ def _sentences(text: str, n: int) -> str:
 
 
 def is_refusal(answer: str, patterns: list[str]) -> bool:
-    """Reads the opening two sentences only, so a real answer that admits a
-    gap near its end is not counted as a refusal."""
-    head = _norm(_sentences(answer, 2))
+    """Reads the opening sentence only: an answer that opens with a refusal is
+    a refusal, while one that admits a gap later on is still an answer."""
+    head = _norm(_sentences(answer, 1))
     return any(re.search(p, head) for p in DEFAULT_REFUSAL_PATTERNS + patterns)
 
 
