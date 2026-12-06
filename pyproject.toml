@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chatbot-eval-harness"
+version = "0.1.0"
+description = "Scenario tests, scoring and regression checks for LLM chatbots"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Humza Ali" }]
+dependencies = [
+    "httpx==0.29.0",
+    "PyYAML==6.0.4",
+]
+
+[project.scripts]
+chatbot-eval = "chatbot_eval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chatbot_eval*"]
+
+[tool.setuptools.package-data]
+chatbot_eval = ["presets/*.yaml", "rubrics/*.md"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
