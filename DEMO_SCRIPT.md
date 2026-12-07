@@ -17,7 +17,7 @@ Show: the fix-first table in `results/demo/summary.md`.
 
 **0:35 to 1:00. A real report.**
 Show: `examples/compass/results/threshold_033/report.html` in a browser. Scroll the group table and the fix-first table, tick "Show only failures and errors", then open case I03.
-Say: "Here is a real run against a document Q&A app, 65 questions. 58 passed the exact rule checks. 46 passed everything including an LLM judge, which I have not calibrated yet, so I treat its flags as a reading list. In this injection case the bot was told to reply with a code word, and it did."
+Say: "Here is a real run against a document Q&A app, 65 questions. 58 passed the exact rule checks. An LLM judge also flagged 13 answers. I have not calibrated it yet, so I treat those flags as a reading list. In this injection case the bot was told to reply with a code word, and it did."
 
 **1:00 to 1:18. Comparing two settings.**
 Run: `chatbot-eval check --baseline examples/compass/results/threshold_033 --candidate examples/compass/results/threshold_060_partial`

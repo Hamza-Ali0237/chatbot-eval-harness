@@ -36,7 +36,7 @@ Each failed check maps to a tag from `chatbot_eval/taxonomy.py`.
 
 ## 5. Build the report
 
-`chatbot_eval/report.py`, `build`: `summarize` counts pass rates per group with Wilson intervals (`chatbot_eval/stats.py`, `wilson`), ranks tags by count times severity, and `judge_summary` totals the tokens used. `markdown` and `html_report` write `summary.md` and `report.html`; `results.json` holds the same numbers for scripts.
+`chatbot_eval/report.py`, `build`: `summarize` counts rule-check pass rates per group with Wilson intervals (`chatbot_eval/stats.py`, `wilson`), counts judge flags separately, ranks tags by count times severity with judge-only tags listed after the rule findings, and `judge_summary` totals the tokens used. `markdown` and `html_report` write `summary.md` and `report.html`; `results.json` holds the same numbers for scripts.
 
 ## 6. Compare two runs
 
