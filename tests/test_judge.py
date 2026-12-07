@@ -155,3 +155,18 @@ def test_mock_judge_flags_an_invented_sentence():
         SC, {**REC, "answer": REC["answer"] + " Staff also get a quarterly wellness stipend."}
     )
     assert ok["verdict"] == "supported" and bad["verdict"] == "unsupported"
+
+
+def test_raised_max_wait_sleeps_out_a_long_retry_after(tmp_path, no_sleep):
+    calls = iter([429, 200])
+    j = Judge(
+        "http://j/v1",
+        "m",
+        "k",
+        tmp_path,
+        max_wait=2400,
+        transport=httpx.MockTransport(
+            lambda r: reply() if next(calls) == 200 else httpx.Response(429, headers={"retry-after": "1631"})
+        ),
+    )
+    assert j.grade(SC, REC)["verdict"] == "supported" and no_sleep == [1631.0]

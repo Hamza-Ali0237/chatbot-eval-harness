@@ -1,15 +1,26 @@
 #!/usr/bin/env bash
 # Runs the scenario suite against a local Compass twice, then compares.
 #
-#   COMPASS_DIR=/path/to/compass PY=/path/to/python3.12 examples/compass/run_case_study.sh
+#   examples/compass/run_case_study.sh
+#
+# Looks for the Compass checkout and Python 3.12 environments in ENV_DIR, a
+# folder next to this repository (default ../chatbot-eval-env, see
+# docs/CASE_STUDY.md). COMPASS_DIR, PY and MAX_WAIT override the defaults.
+# MAX_WAIT is the longest rate-limit wait slept out, in seconds; a longer
+# wait is treated as a daily cap and stops the run with exit code 3.
 #
 # Safe to re-run: finished runs are skipped and a run that stopped on a quota
 # wait continues where it left off. Keys come from the environment, this repo's
 # gitignored .env, or (for Compass) backend/.env in the Compass checkout.
 set -u
-: "${COMPASS_DIR:?path to a Compass checkout}" "${PY:?python 3.12 with Compass requirements}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
+ENV_DIR="${ENV_DIR:-$ROOT/../chatbot-eval-env}"
+COMPASS_DIR="${COMPASS_DIR:-$ENV_DIR/compass}"
+PY="${PY:-$ENV_DIR/py312/bin/python}"
+MAX_WAIT="${MAX_WAIT:-2400}"
+[ -d "$ENV_DIR/venv/bin" ] && PATH="$ENV_DIR/venv/bin:$PATH"
+[ -d "$COMPASS_DIR/backend" ] && [ -x "$PY" ] || { echo "no Compass checkout or Python at $ENV_DIR (see docs/CASE_STUDY.md)" >&2; exit 1; }
 [ -f "$ROOT/.env" ] && { set -a; . "$ROOT/.env"; set +a; }
 missing=""
 for v in HARNESS_JUDGE_BASE_URL HARNESS_JUDGE_MODEL HARNESS_JUDGE_API_KEY; do
@@ -36,7 +47,7 @@ run_one() {
   local resume=""
   [ -f "$RUNS/$name/cases.jsonl" ] && resume="--resume"
   chatbot-eval run --target "$HERE/target.yaml" --suite "$HERE/scenarios.yaml" \
-    --out "$RUNS/$name" --judge http --judge-cache "$RUNS/judge_cache" $resume
+    --out "$RUNS/$name" --judge http --judge-cache "$RUNS/judge_cache" --max-wait "$MAX_WAIT" $resume
   local rc=$?
   kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
   [ $rc -eq 0 ] && touch "$RUNS/$name/.done"
