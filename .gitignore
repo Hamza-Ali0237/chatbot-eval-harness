@@ -10,7 +10,7 @@ env/
 *.egg-info/
 build/
 dist/
-results/
+/results/
 .cache/
 .judge_cache/
 
@@ -18,5 +18,4 @@ results/
 CLAUDE.md
 AGENTS.md
 .claude/
-examples/compass/runs/*.server.log
-examples/compass/runs/**/.done
+examples/compass/runs/
