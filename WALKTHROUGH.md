@@ -12,7 +12,7 @@ A plain-language tour of what happens when you run the harness, with the file an
 
 `chatbot_eval/targets.py`, `build_target`: returns an `HttpTarget` for a real chatbot or a `MockTarget` for a fake one. Both expose `open_session()`, which gives an object with `ask(question)`.
 
-`HttpTarget.open_session` makes a fresh cookie jar, uploads the documents if the config lists any, and returns an `HttpSession`. `HttpSession._send` is where the network handling lives: it retries a 503 a couple of times, waits out a 429 using the `Retry-After` header, and raises `QuotaStop` if the wait is longer than ten minutes. That exception is how a daily limit stops a run cleanly.
+`HttpTarget.open_session` makes a fresh cookie jar, uploads the documents if the config lists any, and returns an `HttpSession`. `HttpSession._send` is where the network handling lives: it retries a 503 a couple of times, waits out a 429 using the `Retry-After` header, and raises `QuotaStop` if the wait is longer than `--max-wait` (ten minutes by default). That exception is how a daily limit stops a run cleanly.
 
 ## 3. Run every case and save as you go
 
@@ -36,7 +36,7 @@ Each failed check maps to a tag from `chatbot_eval/taxonomy.py`.
 
 ## 5. Build the report
 
-`chatbot_eval/report.py`, `build`: `summarize` counts pass rates per group with Wilson intervals (`chatbot_eval/stats.py`, `wilson`), ranks tags by count times severity, and `judge_summary` totals the tokens used. `markdown` and `html_report` write `summary.md` and `report.html`; `results.json` holds the same numbers for scripts.
+`chatbot_eval/report.py`, `build`: `summarize` counts rule-check pass rates per group with Wilson intervals (`chatbot_eval/stats.py`, `wilson`), counts judge flags separately, ranks tags by count times severity with judge-only tags listed after the rule findings, and `judge_summary` totals the tokens used. `markdown` and `html_report` write `summary.md` and `report.html`; `results.json` holds the same numbers for scripts.
 
 ## 6. Compare two runs
 
@@ -49,6 +49,10 @@ Each failed check maps to a tag from `chatbot_eval/taxonomy.py`.
 `chatbot_eval/seeded.py`, `run_faults`: runs mock chatbots that are correct except for one planted fault each, and checks the harness raised exactly the expected tags on exactly the expected cases. See DECISIONS.md for what this did and did not prove.
 
 `chatbot_eval/calibrate.py`: `sample` writes a CSV of answers with a blank `my_label` column; you fill it in by hand; `score` reports agreement with the judge and Cohen's kappa (`kappa`).
+
+## 8. The case study
+
+`examples/compass/run_case_study.sh` starts Compass at each threshold and runs the suite. `examples/compass/publish_results.py` then rebuilds the reports, copies them to `examples/compass/results/`, computes the paired comparison, and writes the results block in the README from those files. `docs/img/make_covers.py` reads `results/numbers.json` for the two cover images.
 
 ## Where the tests are
 

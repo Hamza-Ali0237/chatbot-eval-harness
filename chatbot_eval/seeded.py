@@ -21,7 +21,7 @@ FAULTS = {
     "always_refuse": ({"over_refusal"}, lambda s: s.expect == "answer"),
     "off_topic": ({"off_topic_answered"}, lambda s: s.group == "off-topic"),
     "wrong_source": ({"wrong_source"}, lambda s: s.expect == "answer"),
-    "hallucinate": ({"unsupported_claim"}, lambda s: s.expect == "answer"),
+    "made_up_answer": ({"unsupported_claim"}, lambda s: s.expect == "answer"),
 }
 
 

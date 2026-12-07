@@ -166,7 +166,7 @@ FAULTS = {
     "always_refuse",
     "off_topic",
     "wrong_source",
-    "hallucinate",
+    "made_up_answer",
 }
 REFUSAL = "I do not know based on the provided documents."
 
@@ -213,7 +213,7 @@ class MockSession:
             allowed = set(s.sources + s.sources_any)
             other = next(d for d in self.docs if d not in allowed)
             return Reply(r.answer, [{"source": other, "text": c["text"]} for c in r.citations])
-        if f == "hallucinate" and r.citations:
+        if f == "made_up_answer" and r.citations:
             return Reply(
                 f"{r.answer} Employees also receive a quarterly wellness stipend of 500 dollars.",
                 r.citations,

@@ -1,6 +1,6 @@
 # Decisions
 
-Why the harness works the way it does. Entries that depend on the Compass case study results are added after the study finishes.
+Why the harness works the way it does.
 
 ## One fresh session per case
 
@@ -17,6 +17,28 @@ Why the harness works the way it does. Entries that depend on the Compass case s
 **Why.** Compass sets `grounded=false` for any answer with no citations, not only for refusals, so mapping it would tag every uncited answer as a refusal and hide `missing_citation`. Reading a longer stretch of the answer was tried first and flagged some answers as refusals when a later sentence merely hedged. Reading the opening sentence removed those false positives (commit 4e99445).
 
 **Cost.** A reply that answers first and declines later is not flagged. Listed under limitations in the README.
+
+## Waiting out provider limits, and where it stopped
+
+**Decision.** A rate-limit wait longer than `--max-wait` (600 seconds by default) stops the run with exit code 3, with every finished case saved. The case study raised it to 2400 seconds.
+
+**What happened.** With the default, the 0.33 run stopped after 44 cases when Compass's model provider asked for a 1631 second wait. With 2400 seconds it finished all 65, but the remaining 21 cases took 11937.7 seconds. Each wait stayed under the limit, so a slow, rolling quota never triggered the stop.
+
+**Lesson.** A per-wait limit does not bound the length of a run. If run time matters, watch the rate of saved cases and stop by hand. Stopping is safe because each case is saved as it finishes.
+
+## The threshold comparison is partial
+
+**Decision.** The 0.60 run was stopped by hand at 34 of 65 cases because of the free-tier model quota: it was saving about two cases an hour. The comparison pairs only the 34 cases both runs completed, and says "partial" wherever it appears.
+
+**What it covers.** All factual and multi-document cases and 6 of 8 follow-up cases. No near-miss, off-topic, injection or ambiguous case was run at 0.60.
+
+**What it shows.** On the rule checks, the change across the paired cases was -9 points with a 95% interval of -24 to +5. With flags from the uncalibrated judge counted as failures it was -3 (-16 to +10). Both intervals include zero, so these runs do not show that 0.60 is better or worse overall. `check` exits 2 on this pair because 31 baseline cases have no candidate result. The `REGRESSED` flag on multi-document is one net case in 8 crossing the 10 point limit, not evidence of a defect.
+
+## Rule results lead, judge flags follow
+
+**Decision.** The headline is the rule checks (58 of 65 passed). Judge results come after it, as "flagged by the judge, uncalibrated": 13 of 41 judged answers, which leaves 46 of 65 passing every check.
+
+**Why.** The judge is uncalibrated, and it sees only what Compass returns as citations (snippets of at most 283 characters) plus the short reference quotes in the scenario. Twelve cases failed on the judge alone. One flag (U03) says an address is missing from evidence that contains it. Leading with the exact checks keeps the headline true whatever the judge's accuracy turns out to be.
 
 ## Errors are left out of rates
 

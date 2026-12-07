@@ -111,7 +111,7 @@ def run_suite(
             json.dumps(
                 {
                     "target": target.name,
-                    "suite": suite_path,
+                    "suite": Path(suite_path).name,
                     "suite_hash": h,
                     "started": datetime.now(UTC).isoformat(timespec="seconds"),
                 },
