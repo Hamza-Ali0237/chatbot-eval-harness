@@ -92,3 +92,10 @@ def test_html_has_a_row_per_case(tmp_path):
     run(tmp_path, "none")
     page = (tmp_path / "report.html").read_text()
     assert page.count("<tr data-status=") == len(SUITE)
+
+
+def test_html_puts_every_case_row_inside_the_cases_table(tmp_path):
+    run(tmp_path, "none")
+    page = (tmp_path / "report.html").read_text()
+    table = page.split('<table id="cases">')[1].split("</table>")[0]
+    assert table.count("<tr data-status=") == len(SUITE)

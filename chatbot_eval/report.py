@@ -116,9 +116,13 @@ def markdown(r: dict) -> str:
             f"{j['judged']} answers judged, {j['unsupported']} marked unsupported, "
             f"{j['cached']} served from cache, {j['errors']} judge errors. Fresh calls: {j['calls']}, "
             f"{j['prompt_tokens']} prompt tokens, {j['completion_tokens']} completion tokens.",
+            "",
+            UNCALIBRATED,
         ]
     return "\n".join(lines) + "\n"
 
+
+UNCALIBRATED = "Judge verdicts are uncalibrated until they have been compared with human labels."
 
 CSS = """
 body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#1d2330;background:#f6f7f9}
@@ -201,15 +205,17 @@ def html_report(r: dict) -> str:
         )
         or "<tr><td colspan=5>No failures.</td></tr>"
     )
+    note = f'<p class="sub">{UNCALIBRATED}</p>' if r.get("judge", {}).get("judged") else ""
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Evaluation of {e(m["target"])}</title>
 <style>{CSS}</style><main>
 <h1>Evaluation of {e(m["target"])}</h1>
 <p class="sub">{s["passed"]} of {s["scored"]} scored cases passed. {s["errors"]} cases errored and are left out of every rate. Started {e(m["started"])}.</p>
+{note}
 <h2>By group</h2><table><tr><th>Group</th><th>Passed</th><th>95% interval</th><th>Errors</th></tr>{grows}</table>
 <h2>Fix first</h2><p class="sub">Ordered by count times severity.</p>
 <table><tr><th>Failure</th><th>Cases</th><th>Severity</th><th>Meaning</th><th>Case ids</th></tr>{frows}</table>
 <h2>Every case</h2><p><label><input type="checkbox" id="only-fail"> Show only failures and errors</label></p>
-{"".join(_case_html(c) for c in r["cases"])}
+<table id="cases"><tr><th>Case</th><th>Result</th><th>Question</th><th>Answer</th><th>Cited</th><th>Judge</th><th>Tags</th></tr>{"".join(_case_html(c) for c in r["cases"])}</table>
 </main><script>{JS}</script></html>
 """
 
