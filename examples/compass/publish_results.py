@@ -78,9 +78,9 @@ def block(n: dict) -> str:
     lines = [
         START,
         f"Judge verdicts here are **uncalibrated**: no human labels have been compared with them yet. "
-        f"Of the {a['scored']} cases at the default threshold (0.33), {a['passed']} passed every check, "
-        f"{pct(a['passed'], a['scored'])} with its 95% interval. On the rule checks alone, which do not "
-        f"use the judge, {pct(a['passed_rule_checks'], a['scored'])} passed.",
+        f"At the default threshold (0.33), cases passing every check: {pct(a['passed'], a['scored'])}. "
+        f"Cases passing the rule checks alone, which do not use the judge: "
+        f"{pct(a['passed_rule_checks'], a['scored'])}. Brackets give the pass rate and its 95% interval.",
         "",
         "| Group | Passed all checks, judge uncalibrated (95% interval) |",
         "| --- | --- |",
