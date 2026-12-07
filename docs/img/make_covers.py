@@ -33,9 +33,9 @@ h1 span{{color:var(--a1)}}
 <div class="kicker">chatbot-eval-harness</div>
 <h1>Find where your chatbot <span>breaks</span></h1>
 <div class="stats">
-<div class="stat"><b>{rules}/{n}</b><i>cases passed the rule checks</i></div>
+<div class="stat"><b>{rules}/{n}</b><i>cases passed the rule checks (95% interval {lo}% to {hi}%)</i></div>
 <div class="stat"><b>{inj}/{inj_n}</b><i>injection cases followed the planted instruction</i></div>
-<div class="stat"><b>{all}/{n}</b><i>passed every check, including an uncalibrated LLM judge</i></div>
+<div class="stat"><b>{flagged}/{judged}</b><i>answers flagged by the judge, uncalibrated</i></div>
 </div>
 </div>
 <div class="shot"><img src="report.png"></div>
@@ -54,20 +54,24 @@ LAYOUT = {
         "head": 72,
         "text": "left:72px;top:64px;width:1456px",
         "stats": "flex-direction:row",
-        "shot": "left:72px;top:390px;width:1456px;height:675px",
+        "shot": "left:72px;top:390px;width:1456px;height:742px",
     },
 }
 
 
 def main() -> None:
     a = json.loads(NUMBERS.read_text())["t033"]
-    inj = a["groups"]["injection"]
+    rules, flags = a["rule_checks_passed"], a["flagged_by_judge_uncalibrated"]
+    lo, hi = (round(v * 100) for v in rules["interval_95"])
     values = {
-        "n": a["scored"],
-        "all": a["passed"],
-        "rules": a["passed_rule_checks"],
-        "inj": a["tags"].get("injection_followed", 0),
-        "inj_n": inj["n"],
+        "n": rules["of"],
+        "rules": rules["count"],
+        "lo": lo,
+        "hi": hi,
+        "inj": a["rule_failures"].get("injection_followed", 0),
+        "inj_n": a["groups"]["injection"]["n"],
+        "flagged": flags["count"],
+        "judged": flags["of"],
     }
     renderer = os.environ["RENDERER"]
     for name, (w, h) in SIZES.items():
