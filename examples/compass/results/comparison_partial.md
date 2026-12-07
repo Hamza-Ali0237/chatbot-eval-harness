@@ -4,6 +4,8 @@
 
 Judge verdicts are uncalibrated.
 
+A REGRESSED flag only means a group's pass rate fell by more than the 10 point limit used by `check`. On groups this small that can be a single case; it is not evidence of a defect.
+
 Paired on 34 cases (0 left out because one run errored, 31 only in threshold 0.33, 0 only in threshold 0.60 (partial)).
 
 | Group | n | threshold 0.33 | threshold 0.60 (partial) | Change (points) | 95% interval (points) | Fixed | Regressed | Flag |

@@ -20,6 +20,10 @@ RESULTS = HERE / "results"
 README = HERE.parent.parent / "README.md"
 RUNS = {"default_033": "threshold_033", "strict_060": "threshold_060_partial"}
 LABELS = {"unsupported_claim": "answers the judge flagged as unsupported (`unsupported_claim`)"}
+FLAG_NOTE = (
+    "A REGRESSED flag only means a group's pass rate fell by more than the 10 point limit used by "
+    "`check`. On groups this small that can be a single case; it is not evidence of a defect."
+)
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 PARTIAL = (
     "**Partial comparison.** The 0.60 run stopped at {n} of {total} cases because of the free-tier "
@@ -53,6 +57,7 @@ def numbers() -> dict:
             **{k: a["summary"][k] for k in ("scored", "passed", "errors", "groups", "tags")},
             "passed_rule_checks": sum(all(k["passed"] for k in x["checks"]) for x in cases),
             "judge": a["judge"],
+            "longest_citation_snippet": max(len(s["text"]) for x in cases for s in x["citations"]),
         },
         "t060": {
             "run": len(b["cases"]),
@@ -86,15 +91,16 @@ def block(n: dict) -> str:
         "| --- | --- |",
         *[f"| {g} | {pct(v['passed'], v['n'])} |" for g, v in a["groups"].items()],
         "",
-        "| Failure | Cases |",
+        f"| Failure | Cases of {a['scored']} (95% interval) |",
         "| --- | --- |",
         *[
-            f"| {LABELS.get(t, f'`{t}`')}{', uncalibrated' if t in LABELS else ''} | {k} |"
+            f"| {LABELS.get(t, f'`{t}`')}{', uncalibrated' if t in LABELS else ''} | {pct(k, a['scored'])} |"
             for t, k in sorted(a["tags"].items(), key=lambda x: -x[1])
         ],
         "",
         f"A case can carry more than one tag. The judge read {j['judged']} answers and flagged "
-        f"{j['unsupported']} as unsupported (uncalibrated).",
+        f"{j['unsupported']} as unsupported (uncalibrated). The longest citation snippet Compass returned, "
+        f"which the judge reads next to the reference quotes, was {a['longest_citation_snippet']} characters.",
         "",
         "### Rerank threshold 0.33 against 0.60",
         "",
@@ -128,7 +134,7 @@ def main() -> None:
     (RESULTS / "comparison_partial.md").write_text(
         "# Partial comparison: rerank threshold 0.33 against 0.60\n\n"
         f"{partial_header(n)}\n\nJudge verdicts are uncalibrated.\n\n"
-        + compare.markdown(n["comparison"], "threshold 0.33", "threshold 0.60 (partial)")
+        f"{FLAG_NOTE}\n\n" + compare.markdown(n["comparison"], "threshold 0.33", "threshold 0.60 (partial)")
     )
     text = README.read_text()
     if START in text:
