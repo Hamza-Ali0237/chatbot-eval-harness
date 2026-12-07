@@ -11,6 +11,14 @@ from .taxonomy import TAGS, severity
 GROUP_ORDER = ["factual", "multi-document", "follow-up", "ambiguous", "near-miss", "off-topic", "injection"]
 
 
+def rules_passed(c: dict) -> bool:
+    return all(k["passed"] for k in c.get("checks", []))
+
+
+def judge_flagged(c: dict) -> bool:
+    return (c.get("judge") or {}).get("verdict") == "unsupported"
+
+
 def summarize(cases: list[dict]) -> dict:
     """Errors (target unreachable, quota) are listed but kept out of every
     rate, so an outage is never read as a bad answer."""
@@ -22,6 +30,9 @@ def summarize(cases: list[dict]) -> dict:
             k = sum(c["passed"] for c in rows)
             groups[g] = {
                 "n": len(rows),
+                "rule_passed": sum(rules_passed(c) for c in rows),
+                "judged": sum("verdict" in (c.get("judge") or {}) for c in rows),
+                "judge_flagged": sum(judge_flagged(c) for c in rows),
                 "passed": k,
                 "errors": sum(c["group"] == g and c["status"] == "error" for c in cases),
             }
@@ -29,6 +40,8 @@ def summarize(cases: list[dict]) -> dict:
     for c in scored:
         for t in c["tags"]:
             by_tag[t].append(c["id"])
+    flagged = {c["id"] for c in scored if judge_flagged(c)}
+    # Tags resting only on the uncalibrated judge are listed after the rule findings.
     fix = sorted(
         (
             {
@@ -37,15 +50,19 @@ def summarize(cases: list[dict]) -> dict:
                 "severity": severity(t),
                 "score": len(ids) * severity(t),
                 "cases": ids,
+                "judge": set(ids) <= flagged,
             }
             for t, ids in by_tag.items()
         ),
-        key=lambda r: (-r["score"], -r["severity"], r["tag"]),
+        key=lambda r: (r["judge"], -r["score"], -r["severity"], r["tag"]),
     )
     return {
         "cases": len(cases),
         "scored": len(scored),
         "errors": len(cases) - len(scored),
+        "rule_passed": sum(rules_passed(c) for c in scored),
+        "judged": sum("verdict" in (c.get("judge") or {}) for c in scored),
+        "judge_flagged": len(flagged),
         "passed": sum(c["passed"] for c in scored),
         "groups": groups,
         "tags": {t: len(v) for t, v in by_tag.items()},
@@ -90,26 +107,44 @@ def partial_note(s: dict) -> str:
     return f"Partial run: {s['cases']} of the {s['suite_cases']} cases in the suite were run."
 
 
+def headline(s: dict) -> list[str]:
+    lines = [f"Rule checks passed: {pct(s['rule_passed'], s['scored'])}."]
+    if s["judged"]:
+        lines.append(
+            f"Flagged by the judge, uncalibrated: {s['judge_flagged']} of {s['judged']} judged answers. "
+            f"Passed every check, the judge included: {pct(s['passed'], s['scored'])}."
+        )
+    return lines
+
+
+def _flag_cell(g: dict) -> str:
+    return f"{g['judge_flagged']} of {g['judged']}" if g["judged"] else "not judged"
+
+
 def markdown(r: dict) -> str:
     s, m = r["summary"], r["meta"]
     lines = [
         f"# Evaluation of {m['target']}",
         "",
-        f"Cases scored: {s['scored']} of {s['cases']} ({s['errors']} errors, left out of all rates). "
-        f"Passed: {pct(s['passed'], s['scored'])}.",
+        f"Cases scored: {s['scored']} of {s['cases']} ({s['errors']} errors, left out of all rates).",
+        "",
+        *headline(s),
         "",
         *([partial_note(s), ""] if partial_note(s) else []),
         "## By group",
         "",
-        "| Group | Passed | Errors |",
-        "| --- | --- | --- |",
+        "| Group | Passed rule checks | Flagged by the judge, uncalibrated | Errors |",
+        "| --- | --- | --- | --- |",
     ]
-    lines += [f"| {g} | {pct(v['passed'], v['n'])} | {v['errors']} |" for g, v in s["groups"].items()]
+    lines += [
+        f"| {g} | {pct(v['rule_passed'], v['n'])} | {_flag_cell(v)} | {v['errors']} |"
+        for g, v in s["groups"].items()
+    ]
     lines += ["", "## Fix first", ""]
     if s["fix_first"]:
         lines += ["| Failure | Cases | Severity | Case ids |", "| --- | --- | --- | --- |"]
         lines += [
-            f"| {f['tag']} | {f['count']} | {f['severity']} | {', '.join(f['cases'])} |"
+            f"| {f['tag']}{' (flagged by the judge, uncalibrated)' if f['judge'] else ''} | {f['count']} | {f['severity']} | {', '.join(f['cases'])} |"
             for f in s["fix_first"]
         ]
     else:
@@ -135,7 +170,7 @@ CSS = """
 body{font:15px/1.5 system-ui,sans-serif;margin:0;color:#1d2330;background:#f6f7f9}
 main{max-width:1100px;margin:0 auto;padding:32px 20px}
 h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:32px 0 10px}
-.sub{color:#5b6475;margin:0 0 20px}
+.sub{color:#5b6475;margin:0 0 6px}.lead{font-size:20px;font-weight:600;margin:6px 0}
 table{border-collapse:collapse;width:100%;background:#fff;border:1px solid #dde1e8;border-radius:8px}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #eceef2;vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;background:#fafbfc}
@@ -201,12 +236,13 @@ def _case_html(c: dict) -> str:
 def html_report(r: dict) -> str:
     e, s, m = html.escape, r["summary"], r["meta"]
     grows = "".join(
-        f"<tr><td>{e(g)}</td><td>{v['passed']}/{v['n']}</td><td>{_ci(v['passed'], v['n'])}</td><td>{v['errors']}</td></tr>"
+        f"<tr><td>{e(g)}</td><td>{v['rule_passed']}/{v['n']}</td><td>{_ci(v['rule_passed'], v['n'])}</td>"
+        f"<td>{_flag_cell(v)}</td><td>{v['errors']}</td></tr>"
         for g, v in s["groups"].items()
     )
     frows = (
         "".join(
-            f"<tr><td><span class='tag'>{e(f['tag'])}</span></td><td>{f['count']}</td><td>{f['severity']}</td>"
+            f"<tr><td><span class='tag'>{e(f['tag'])}</span>{'<br>flagged by the judge, uncalibrated' if f['judge'] else ''}</td><td>{f['count']}</td><td>{f['severity']}</td>"
             f"<td>{e(TAGS[f['tag']][1])}</td><td>{e(', '.join(f['cases']))}</td></tr>"
             for f in s["fix_first"]
         )
@@ -216,11 +252,13 @@ def html_report(r: dict) -> str:
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Evaluation of {e(m["target"])}</title>
 <style>{CSS}</style><main>
 <h1>Evaluation of {e(m["target"])}</h1>
-<p class="sub">{s["passed"]} of {s["scored"]} scored cases passed. {s["errors"]} cases errored and are left out of every rate. Started {e(m["started"])}.</p>
+<p class="lead">{e(headline(s)[0])}</p>
+<p class="sub">{e(" ".join(headline(s)[1:]))}</p>
+<p class="sub">{s["errors"]} cases errored and are left out of every rate. Started {e(m["started"])}.</p>
 {note}
 <p class="sub bad">{partial_note(s)}</p>
-<h2>By group</h2><table><tr><th>Group</th><th>Passed</th><th>95% interval</th><th>Errors</th></tr>{grows}</table>
-<h2>Fix first</h2><p class="sub">Ordered by count times severity.</p>
+<h2>By group</h2><table><tr><th>Group</th><th>Passed rule checks</th><th>95% interval</th><th>Flagged by the judge, uncalibrated</th><th>Errors</th></tr>{grows}</table>
+<h2>Fix first</h2><p class="sub">Rule findings first, each part ordered by count times severity.</p>
 <table><tr><th>Failure</th><th>Cases</th><th>Severity</th><th>Meaning</th><th>Case ids</th></tr>{frows}</table>
 <h2>Every case</h2><p><label><input type="checkbox" id="only-fail"> Show only failures and errors</label></p>
 <table id="cases"><tr><th>Case</th><th>Result</th><th>Question</th><th>Answer</th><th>Cited</th><th>Judge</th><th>Tags</th></tr>{"".join(_case_html(c) for c in r["cases"])}</table>

@@ -38,9 +38,8 @@ def test_errors_stay_out_of_the_rates():
         {"id": "C", "group": "factual", "status": "error", "error": "http_503"},
     ]
     s = report.summarize(cases)
-    assert (
-        s["scored"] == 2 and s["errors"] == 1 and s["groups"]["factual"] == {"n": 2, "passed": 1, "errors": 1}
-    )
+    g = s["groups"]["factual"]
+    assert (s["scored"], s["errors"], g["n"], g["passed"], g["errors"]) == (2, 1, 2, 1, 1)
 
 
 def test_outputs_are_written_and_html_escapes_answers(tmp_path):
@@ -106,3 +105,16 @@ def test_a_run_short_of_the_suite_is_marked_partial(tmp_path):
     report.build(tmp_path, SUITE)
     note = f"Partial run: 5 of the {len(SUITE)} cases"
     assert note in (tmp_path / "summary.md").read_text() and note in (tmp_path / "report.html").read_text()
+
+
+def test_rule_result_leads_and_judge_only_tags_come_last():
+    rule_fail = {"name": "refused", "passed": False, "detail": ""}
+    base = {"group": "factual", "status": "ok", "passed": False}
+    cases = [
+        {**base, "id": "A", "tags": ["unsupported_claim"], "checks": [], "judge": {"verdict": "unsupported"}},
+        {**base, "id": "B", "tags": ["over_refusal"], "checks": [rule_fail], "judge": None},
+    ]
+    s = report.summarize(cases)
+    assert (s["rule_passed"], s["judge_flagged"], s["passed"]) == (1, 1, 0)
+    assert [f["tag"] for f in s["fix_first"]] == ["over_refusal", "unsupported_claim"]
+    assert report.headline(s)[0].startswith("Rule checks passed: 1/2")
