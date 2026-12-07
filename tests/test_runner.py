@@ -113,3 +113,20 @@ def test_quota_stop_saves_progress_and_halts(tmp_path):
     assert res["stopped"] == "daily"
     saved = (tmp_path / "cases.jsonl").read_text().splitlines()
     assert [json.loads(x)["id"] for x in saved] == [s.id for s in SUITE[:2]]
+
+
+def test_saved_case_carries_its_evidence_quotes(tmp_path):
+    run_suite(mock(), SUITE[:1], tmp_path, say=lambda m: None)
+    assert load_cases(tmp_path)[SUITE[0].id]["evidence"] == SUITE[0].evidence
+
+
+class UploadFails:
+    name, concurrency, isolation = "up", 1, "per_case"
+
+    def open_session(self):
+        raise TargetError("timeout", "upload took too long")
+
+
+def test_a_failed_document_upload_is_an_error_not_a_crash(tmp_path):
+    res = run_suite(UploadFails(), SUITE[:3], tmp_path, say=lambda m: None)
+    assert res["error"] == 3 and load_cases(tmp_path)[SUITE[0].id]["error_kind"] == "timeout"

@@ -49,7 +49,7 @@ def test_outputs_are_written_and_html_escapes_answers(tmp_path):
     assert len(data["cases"]) == len(SUITE) and (tmp_path / "summary.md").exists()
     page = (tmp_path / "report.html").read_text()
     assert "<script>alert" not in page and "Fix first" in page
-    assert "—" not in (tmp_path / "summary.md").read_text()
+    assert chr(0x2014) not in (tmp_path / "summary.md").read_text()
 
 
 def test_html_escapes_hostile_answer_text(tmp_path):
@@ -76,3 +76,19 @@ def test_html_escapes_hostile_answer_text(tmp_path):
         "cases": cases,
     }
     assert "<script>alert(1)" not in report.html_report(r)
+
+
+def test_judge_tokens_are_summed_from_saved_cases_so_resumes_keep_them():
+    cases = [
+        {"judge": {"verdict": "supported", "cached": False, "tokens": {"prompt": 100, "completion": 10}}},
+        {"judge": {"verdict": "unsupported", "cached": False, "tokens": {"prompt": 50, "completion": 5}}},
+        {"judge": {"verdict": "supported", "cached": True, "tokens": {"prompt": 0, "completion": 0}}},
+    ]
+    j = report.judge_summary(cases)
+    assert (j["calls"], j["prompt_tokens"], j["completion_tokens"], j["cached"]) == (2, 150, 15, 1)
+
+
+def test_html_has_a_row_per_case(tmp_path):
+    run(tmp_path, "none")
+    page = (tmp_path / "report.html").read_text()
+    assert page.count("<tr data-status=") == len(SUITE)

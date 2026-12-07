@@ -59,10 +59,15 @@ def _run_case(sc: Scenario, sessions: _Sessions, scorer: Scorer | None) -> dict:
         "expect": sc.expect,
         "question": sc.question,
         "history": sc.history,
+        "evidence": sc.evidence,
         "status": "ok",
     }
-    session = sessions.get()
+    session = None
     try:
+        # Opening the session uploads the documents, which can fail too.
+        t0 = time.monotonic()
+        session = sessions.get()
+        rec["setup_seconds"] = round(time.monotonic() - t0, 2)
         for q in sc.history:
             session.ask(q)
         reply = session.ask(sc.question)
@@ -77,7 +82,8 @@ def _run_case(sc: Scenario, sessions: _Sessions, scorer: Scorer | None) -> dict:
     except TargetError as e:
         rec.update(status="error", error=str(e), error_kind=e.kind)
     finally:
-        sessions.release(session)
+        if session is not None:
+            sessions.release(session)
     return rec
 
 

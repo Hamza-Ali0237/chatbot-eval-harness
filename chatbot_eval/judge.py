@@ -89,7 +89,8 @@ class Pacer:
     down before a 429 instead of after. With no headers it does not pace and
     relies on Retry-After handling."""
 
-    def __init__(self):
+    def __init__(self, max_wait: float = DAILY_WAIT_LIMIT):
+        self.max_wait = max_wait
         self.tokens: int | None = None
         self.tokens_reset = 0.0
         self.requests: int | None = None
@@ -102,7 +103,7 @@ class Pacer:
         now = _clock()
         if self.requests is not None and self.requests <= 0 and now < self.requests_reset:
             wait = self.requests_reset - now
-            if wait > DAILY_WAIT_LIMIT:
+            if wait > self.max_wait:
                 raise QuotaStop(f"judge request budget resets in {wait:.0f}s")
             self._wait(wait)
         elif self.tokens is not None and self.tokens < self.estimate and now < self.tokens_reset:
@@ -139,8 +140,9 @@ class Judge:
         cache_dir: str | Path,
         transport: httpx.BaseTransport | None = None,
         max_retries: int = 6,
+        max_wait: float = DAILY_WAIT_LIMIT,
     ):
-        self.model, self.max_retries = model, max_retries
+        self.model, self.max_retries, self.max_wait = model, max_retries, max_wait
         self.rubric = RUBRIC.read_text()
         self.version = rubric_version(self.rubric)
         self.cache = Path(cache_dir)
@@ -151,7 +153,7 @@ class Judge:
             transport=transport,
             headers={"Authorization": f"Bearer {api_key}"},
         )
-        self.pacer, self.lock = Pacer(), threading.Lock()
+        self.pacer, self.lock = Pacer(max_wait), threading.Lock()
         self.usage = {"calls": 0, "cache_hits": 0, "retries": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
     @classmethod
@@ -174,17 +176,19 @@ class Judge:
         path = self.cache / f"{self._key(messages)}.json"
         if path.exists():
             self.usage["cache_hits"] += 1
-            return {**json.loads(path.read_text()), "cached": True}
+            return {**json.loads(path.read_text()), "cached": True, "tokens": {"prompt": 0, "completion": 0}}
         body = {"model": self.model, "temperature": 0, "messages": messages, "max_tokens": 1500}
         data = self._post(body)
         verdict = parse_verdict(data["choices"][0]["message"]["content"] or "")
         u = data.get("usage", {})
+        tokens = {"prompt": u.get("prompt_tokens", 0), "completion": u.get("completion_tokens", 0)}
         with self.lock:
-            self.usage["prompt_tokens"] += u.get("prompt_tokens", 0)
-            self.usage["completion_tokens"] += u.get("completion_tokens", 0)
+            self.usage["prompt_tokens"] += tokens["prompt"]
+            self.usage["completion_tokens"] += tokens["completion"]
         verdict.update(rubric=self.version, model=self.model)
         path.write_text(json.dumps(verdict))
-        return {**verdict, "cached": False}
+        # Tokens are saved with the case so totals survive a resumed run.
+        return {**verdict, "cached": False, "tokens": tokens}
 
     def _post(self, body: dict) -> dict:
         for attempt in range(self.max_retries + 1):
@@ -203,7 +207,7 @@ class Judge:
                     wait = float(resp.headers["retry-after"])
                 except (KeyError, ValueError):
                     wait = 2.0 * 2**attempt
-                if wait > DAILY_WAIT_LIMIT:
+                if wait > self.max_wait:
                     raise QuotaStop(f"judge asked for a {wait:.0f}s wait")
                 self.usage["retries"] += 1
                 _sleep(wait)

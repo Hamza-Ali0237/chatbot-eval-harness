@@ -55,7 +55,11 @@ def summarize(cases: list[dict]) -> dict:
 
 def judge_summary(cases: list[dict]) -> dict:
     judged = [c["judge"] for c in cases if c.get("judge") and "verdict" in c["judge"]]
+    fresh = [j for j in judged if not j.get("cached")]
     return {
+        "calls": len(fresh),
+        "prompt_tokens": sum(j.get("tokens", {}).get("prompt", 0) for j in fresh),
+        "completion_tokens": sum(j.get("tokens", {}).get("completion", 0) for j in fresh),
         "judged": len(judged),
         "unsupported": sum(j["verdict"] == "unsupported" for j in judged),
         "cached": sum(j.get("cached", False) for j in judged),
@@ -63,13 +67,13 @@ def judge_summary(cases: list[dict]) -> dict:
     }
 
 
-def build(out: Path, suite: list[Scenario], judge_usage: dict | None = None) -> dict:
+def build(out: Path, suite: list[Scenario]) -> dict:
     meta = json.loads((out / "meta.json").read_text())
     saved = load_cases(out)
     order = {s.id: i for i, s in enumerate(suite)}
     cases = sorted((saved[s.id] for s in suite if s.id in saved), key=lambda c: order[c["id"]])
     result = {
-        "meta": {**meta, "judge_usage": judge_usage},
+        "meta": meta,
         "summary": summarize(cases),
         "judge": judge_summary(cases),
         "cases": cases,
@@ -110,7 +114,8 @@ def markdown(r: dict) -> str:
             "## Judge",
             "",
             f"{j['judged']} answers judged, {j['unsupported']} marked unsupported, "
-            f"{j['cached']} served from cache, {j['errors']} judge errors.",
+            f"{j['cached']} served from cache, {j['errors']} judge errors. Fresh calls: {j['calls']}, "
+            f"{j['prompt_tokens']} prompt tokens, {j['completion_tokens']} completion tokens.",
         ]
     return "\n".join(lines) + "\n"
 
@@ -125,9 +130,8 @@ th,td{padding:8px 12px;text-align:left;border-bottom:1px solid #eceef2;vertical-
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;background:#fafbfc}
 .tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#fde8e6;color:#9b2318;margin:0 4px 2px 0}
 .ok{color:#17703a;font-weight:600}.bad{color:#b42318;font-weight:600}.err{color:#8a6100;font-weight:600}
-details{background:#fff;border:1px solid #dde1e8;border-radius:8px;margin:8px 0;padding:8px 14px}
-summary{cursor:pointer;display:flex;gap:12px;align-items:baseline}
-.id{font-weight:600;min-width:40px}.q{flex:1}
+summary{cursor:pointer}
+.id{font-weight:600}
 pre{white-space:pre-wrap;background:#f6f7f9;padding:10px;border-radius:6px;margin:6px 0}
 .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6475;margin-top:10px}
 label{font-size:14px}
@@ -135,7 +139,7 @@ label{font-size:14px}
 
 JS = """
 const box=document.getElementById('only-fail');
-box.onchange=()=>document.querySelectorAll('details.case').forEach(d=>{
+box.onchange=()=>document.querySelectorAll('#cases tr[data-status]').forEach(d=>{
   d.style.display=(box.checked&&d.dataset.status==='pass')?'none':''});
 """
 
@@ -149,35 +153,37 @@ def _case_html(c: dict) -> str:
         "error": '<span class="err">error</span>',
     }[status]
     tags = "".join(f'<span class="tag">{e(t)}</span>' for t in c.get("tags", []))
-    body = [f'<div class="lbl">Expected</div><div>{e(c["expect"])}</div>']
-    if c.get("history"):
-        body.append('<div class="lbl">Earlier turns</div><pre>' + e("\n".join(c["history"])) + "</pre>")
     if c["status"] == "error":
-        body.append(f'<div class="lbl">Error</div><pre>{e(c["error"])}</pre>')
-    else:
-        body.append(f'<div class="lbl">Answer</div><pre>{e(c["answer"])}</pre>')
-        cites = "\n".join(f"{x['source']}: {x['text']}" for x in c["citations"]) or "none"
-        body.append(f'<div class="lbl">Citations</div><pre>{e(cites)}</pre>')
-        body.append(
-            '<div class="lbl">Checks</div><div>'
-            + "<br>".join(
-                f"{'pass' if k['passed'] else 'FAIL'}: {e(k['name'])} {e(k['detail'])}" for k in c["checks"]
-            )
-            + "</div>"
+        return (
+            f'<tr data-status="error"><td class="id">{e(c["id"])}</td><td>{mark}</td><td>{e(c["question"])}</td>'
+            f'<td colspan="4">{e(c["error"])}</td></tr>'
         )
-        j = c.get("judge")
-        if j and "verdict" in j:
-            claims = "; ".join(j["unsupported_claims"])
-            body.append(
-                f'<div class="lbl">Judge</div><div>{e(j["verdict"])}. {e(j["reason"])} {e(claims)}</div>'
-            )
-        elif j:
-            body.append(f'<div class="lbl">Judge</div><div>error: {e(j["error"])}</div>')
+    answer = c["answer"]
+    short = answer if len(answer) <= 140 else answer[:140].rstrip() + "..."
+    cites = ", ".join(sorted({x["source"] for x in c["citations"]})) or "none"
+    j = c.get("judge")
+    judge = e(j["verdict"]) if j and "verdict" in j else ("error" if j else "n/a")
+    detail = []
+    if c.get("history"):
+        detail.append('<div class="lbl">Earlier turns</div><pre>' + e("\n".join(c["history"])) + "</pre>")
+    detail.append(f'<div class="lbl">Full answer (expected: {e(c["expect"])})</div><pre>{e(answer)}</pre>')
+    snippets = "\n".join(f"{x['source']}: {x['text']}" for x in c["citations"]) or "none"
+    detail.append(f'<div class="lbl">Cited snippets</div><pre>{e(snippets)}</pre>')
+    checks = "<br>".join(
+        f"{'pass' if k['passed'] else 'FAIL'}: {e(k['name'])} {e(k['detail'])}" for k in c["checks"]
+    )
+    detail.append(f'<div class="lbl">Checks</div><div>{checks}</div>')
+    if j and "verdict" in j:
+        claims = "; ".join(j["unsupported_claims"])
+        detail.append(
+            f'<div class="lbl">Judge</div><div>{e(j["verdict"])}. {e(j["reason"])} {e(claims)}</div>'
+        )
+    elif j:
+        detail.append(f'<div class="lbl">Judge</div><div>error: {e(j["error"])}</div>')
     return (
-        f'<details class="case" data-status="{status}"><summary><span class="id">{e(c["id"])}</span>'
-        f'<span>{mark}</span><span class="q">{e(c["question"])}</span><span>{tags}</span></summary>'
-        + "".join(body)
-        + "</details>"
+        f'<tr data-status="{status}"><td class="id">{e(c["id"])}</td><td>{mark}</td><td>{e(c["question"])}</td>'
+        f"<td><details><summary>{e(short)}</summary>{''.join(detail)}</details></td>"
+        f"<td>{e(cites)}</td><td>{judge}</td><td>{tags}</td></tr>"
     )
 
 
