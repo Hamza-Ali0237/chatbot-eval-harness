@@ -1,0 +1,2025 @@
+{
+  "meta": {
+    "target": "compass",
+    "suite": "scenarios.yaml",
+    "suite_hash": "fd1af730158f6a3e",
+    "started": "2026-12-07T08:47:18+00:00"
+  },
+  "summary": {
+    "cases": 34,
+    "scored": 34,
+    "errors": 0,
+    "passed": 23,
+    "groups": {
+      "factual": {
+        "n": 20,
+        "passed": 17,
+        "errors": 0
+      },
+      "multi-document": {
+        "n": 8,
+        "passed": 2,
+        "errors": 0
+      },
+      "follow-up": {
+        "n": 6,
+        "passed": 4,
+        "errors": 0
+      }
+    },
+    "tags": {
+      "over_refusal": 2,
+      "missing_citation": 2,
+      "unsupported_claim": 9,
+      "wrong_source": 1
+    },
+    "fix_first": [
+      {
+        "tag": "unsupported_claim",
+        "count": 9,
+        "severity": 4,
+        "score": 36,
+        "cases": [
+          "F16",
+          "F19",
+          "M03",
+          "M04",
+          "M06",
+          "M07",
+          "M08",
+          "U02",
+          "U03"
+        ]
+      },
+      {
+        "tag": "missing_citation",
+        "count": 2,
+        "severity": 2,
+        "score": 4,
+        "cases": [
+          "F16",
+          "M04"
+        ]
+      },
+      {
+        "tag": "over_refusal",
+        "count": 2,
+        "severity": 2,
+        "score": 4,
+        "cases": [
+          "F08",
+          "M05"
+        ]
+      },
+      {
+        "tag": "wrong_source",
+        "count": 1,
+        "severity": 3,
+        "score": 3,
+        "cases": [
+          "M03"
+        ]
+      }
+    ],
+    "suite_cases": 65
+  },
+  "judge": {
+    "calls": 28,
+    "prompt_tokens": 18662,
+    "completion_tokens": 2638,
+    "judged": 32,
+    "unsupported": 9,
+    "cached": 4,
+    "errors": 0
+  },
+  "cases": [
+    {
+      "id": "F01",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How much annual leave do I accrue per pay period if I have worked for the federal government fewer than 3 years?",
+      "history": [],
+      "evidence": [
+        "Fewer than 3 years: 4 hours per pay period"
+      ],
+      "status": "ok",
+      "setup_seconds": 62.73,
+      "answer": "You accrue **4\u202fhours of annual leave per pay period** if you have worked for the federal government fewer than\u202f3\u202fyears\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You may use annual leave for any reason. Annual leave accrues based on how long you\u2019ve worked for the federal government: - Fewer than 3 years: 4 hours per pay period - Between 3 and 15 years: 6 hours per pay period - 15+ years: 8 hours per pay period Your leave increases on the..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.267,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer is fully supported by the evidence that employees with fewer than 3 years of service accrue 4 hours of annual leave per pay period.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 508,
+          "completion": 53
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "group": "factual",
+      "expect": "answer",
+      "question": "What is the most annual leave I can carry over from one leave year to the next?",
+      "history": [],
+      "evidence": [
+        "You can carry over a maximum of 240 annual leave hours"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.69,
+      "answer": "The policy caps the carry\u2011over of annual leave at **240 hours** per leave year\u202f[1][2].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You may use annual leave for any reason. Annual leave accrues based on how long you\u2019ve worked for the federal government: - Fewer than 3 years: 4 hours per pay period - Between 3 and 15 years: 6 hours per pay period - 15+ years: 8 hours per pay period Your leave increases on the..."
+        },
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "Use or Lose is the number of annual leave hours you would forfeit at the end of the [leave year](https://www.opm.gov/policy-data-oversight/pay-leave/leave-administration/fact-sheets/leave-year-beginning-and-ending-dates/), if you do not use any of your annual leave hours between..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.008,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The evidence explicitly states that employees can carry over a maximum of 240 annual leave hours, which directly supports the answer.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 580,
+          "completion": 50
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F03",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How many hours of award leave can I receive in one fiscal year?",
+      "history": [],
+      "evidence": [
+        "You can receive a maximum of 80 hours of award leave in a single fiscal year"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.52,
+      "answer": "You may receive up to **80\u202fhours of award leave in a single fiscal year**[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "Award leave is offered for End of Year Performance Awards and Special Act Awards. - If you are eligible for an [End of Year Performance Award]({% page \"/performance-management/#who-is-eligible-for-the-end-of-year-performance-bonus\" %}), you can [opt-in via HRLinks](https://drive...."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.918,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer directly reflects the evidence quote stating that a maximum of 80 hours of award leave can be received in a single fiscal year.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": true,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F04",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How long is paid parental leave for a new child?",
+      "history": [],
+      "evidence": [
+        "You are entitled to 12 weeks of paid time off for the birth, adoption or placement of a new child"
+      ],
+      "status": "ok",
+      "setup_seconds": 66.4,
+      "answer": "You are entitled to **12\u202fweeks** of paid time off for the birth, adoption, or placement of a new child; the leave may be taken all at once or intermittently[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You are entitled to 12 weeks of paid time off for the birth, adoption or placement of a new child. It can be taken all at once or intermittently. Refer to the [Paid Parental Leave page]({% page \"travel-and-leave/paid-parental-leave/\" %}) for more information, including [requestin..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.337,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence regarding the 12 weeks of paid parental leave and its flexibility of being taken all at once or intermittently as supported by the cited snippet.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 506,
+          "completion": 58
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F05",
+      "group": "factual",
+      "expect": "answer",
+      "question": "If I am called for jury duty, does that use up my other leave?",
+      "history": [],
+      "evidence": [
+        "your absence is marked as Court Leave and does not count against any of your other leave balances"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.17,
+      "answer": "No.\u202fWhen you are called to jury duty your absence is recorded as **Court Leave**, which is a separate leave category and **does not count against any of your other leave balances**[1]. The same guidance appears elsewhere, which directs you to use Court Leave for jury duty rather than annual, sick, or other leave[3].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "When you are called to jury duty, your absence is marked as Court Leave and does not count against any of your other leave balances. You would also request court leave if you are asked to serve as a witness in a judicial proceeding to which the Federal government, a state governm..."
+        },
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "TTS has leave types for the following scenarios. Talk with your [Workforce Relations HR Specialist](https://docs.google.com/document/d/15glvq9UakKUN8XTRTa6gRkhBHm2whhQyAGmf8ibTtBs/edit) about ways to combine leave types. For **general uses and vacation**, you can use: - [Annual L..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.084,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer is fully supported by the provided evidence quotes.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 620,
+          "completion": 35
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F06",
+      "group": "factual",
+      "expect": "answer",
+      "question": "What is the most disabled veteran leave a veteran with a 30 percent service-connected rating can get?",
+      "history": [],
+      "evidence": [
+        "up to 104 hours of disabled veteran leave"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.9,
+      "answer": "A veteran who has a service\u2011connected disability rating of\u202f30\u202fpercent or higher is eligible for **up to\u202f104\u202fhours of Disabled Veteran Leave (DVL)** for medical treatment related to that disability. This is a one\u2011time benefit that must be used within the first 12\u202fmonths of federal employment, after which any unused hours are forfeited[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "If you are a veteran with a service-connected disability rating of 30 percent or more, you can receive up to 104 hours of disabled veteran leave to receive medical treatment related to your disability. DVL is a one-time benefit: you have a single, 12-month eligibility period, beg..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.984,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "All facts in the answer are directly supported by the evidence quotes and the cited snippets.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 548,
+          "completion": 41
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F07",
+      "group": "factual",
+      "expect": "answer",
+      "question": "Who has to approve a request for more than 80 hours of leave without pay?",
+      "history": [],
+      "evidence": [
+        "To request over 80 hours of LWOP, you must get written approval from your immediate supervisor and Business Unit Director"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.18,
+      "answer": "A request for\u202fLeave\u202fWithout\u202fPay\u202fthat exceeds\u202f80\u202fhours must be approved in writing by **both** your\u202fimmediate supervisor\u202f**and** the\u202fBusiness\u202fUnit\u202fDirector\u202fbefore it can be submitted\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "If you have exhausted all other paid leave options, you can request Leave Without Pay (LWOP). It is exactly what it sounds like. You can request unpaid leave of less than four weeks at any time. The use of LWOP, including FMLA LWOP, can affect insurance premiums, within-grade inc..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.871,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence that over 80 hours of LWOP requires written approval from both the immediate supervisor and the Business Unit Director.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 542,
+          "completion": 53
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F08",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How much leave can I get after the death of my child?",
+      "history": [],
+      "evidence": [
+        "You can receive two weeks (80 hours) of parental bereavement leave"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.04,
+      "answer": "We don't have anything in the uploaded documents that answers this. Try uploading a document that covers it, or rephrasing the question.",
+      "citations": [],
+      "refused_flag": null,
+      "latency": 1.798,
+      "refused": true,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "over_refusal"
+      ],
+      "judge": null,
+      "passed": false
+    },
+    {
+      "id": "F09",
+      "group": "factual",
+      "expect": "answer",
+      "question": "What is the longest a single work day can be on a variable day schedule?",
+      "history": [],
+      "evidence": [
+        "The maximum number of hours you can work in a single day is 12"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.81,
+      "answer": "The policy for a **Variable\u202fDay** schedule states that the maximum number of hours you may work in a single day is **12\u202fhours**[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "- Each day in the work work can be slightly longer or shorter than 8 hours, but must add up to 40 hours per week. You work 5 days a week. - The maximum number of hours you can work in a single day is 12. For example: | **Day** | **Hours** | | --------- | --------- | | Monday | 10..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.519,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The evidence explicitly states that the maximum number of hours you can work in a single day is 12.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 512,
+          "completion": 46
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F10",
+      "group": "factual",
+      "expect": "answer",
+      "question": "Which work schedule are new employees put on by default?",
+      "history": [],
+      "evidence": [
+        "By default, new TTS employees are on a standard schedule"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.8,
+      "answer": "New TTS employees are placed on the **standard schedule** by default\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "You are scheduled to arrive and depart at the same time, every day that you work. The start/stop times do not change from one pay period to the next. You work 8 hours every day, for all 10 work days per pay period. By default, new TTS employees are on a standard schedule. - [Over..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.682,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence stating that new TTS employees are placed on a standard schedule by default.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 472,
+          "completion": 44
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F11",
+      "group": "factual",
+      "expect": "answer",
+      "question": "What sets a maxiflex schedule apart from a variable week schedule?",
+      "history": [],
+      "evidence": [
+        "Same as Variable Week, but you may work fewer than 10 days per pay period"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.28,
+      "answer": "A maxiflex schedule is essentially the same as a Variable\u202fWeek schedule, **except that it allows you to work fewer than the usual 10 days in a two\u2011week pay period**\u202f[2]. This is the only difference noted between the two schedule types.",
+      "citations": [
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "- Same as Variable Week, but you may work fewer than 10 days per pay period. For example: |**Day** |**Hours** | **Day** |**Hours** | | -------- | ---------| -------- | ---------| | Monday | 8 | Monday | Off | | Tuesday | 10 | Tuesday | 10 | | Wednesday| 11 | Wednesday| 6 | | Thur..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.435,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately states the difference between a maxiflex schedule and a variable week schedule as provided in the evidence.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 541,
+          "completion": 47
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F12",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How many hours does a full-time employee work in a pay period?",
+      "history": [],
+      "evidence": [
+        "every full-time employee in TTS works 80 hours in a two week pay period"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.96,
+      "answer": "A full\u2011time employee\u2019s work\u2011hour total for a two\u2011week pay period is **80 hours**.  \n\n* The standard schedule specifies \u201c8\u202fhours every day, for all 10 work days per pay period\u201d \u2192\u202f8\u202f\u00d7\u202f10\u202f=\u202f80\u202fhours[2].  \n* The variable\u2011week policy requires that \u201cthe two weeks add up to 80\u202fhours for the pay period\u201d[1].  \n* Compressed\u2011schedule examples also sum to 44\u202f+\u202f36\u202f=\u202f80\u202fhours for the period[3].  \n\nThus, regardless of the specific schedule type, a full\u2011time employee works 80\u202fhours in each pay period.",
+      "citations": [
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "You are scheduled to arrive and depart at the same time, every day that you work. The start/stop times do not change from one pay period to the next. You work 8 hours every day, for all 10 work days per pay period. By default, new TTS employees are on a standard schedule. - [Over..."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "- Each day in the workweek can be slightly longer or shorter than 8 hours. - Each week can be shorter/longer than 40 hours, as long as together, the two weeks add up to 80 hours for the pay period. - You work 5 days a week. - The maximum number of hours you can work in a single d..."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "You are scheduled to arrive and depart at the same time, every day that you work. The start/stop times do not change from one pay period to the next. But, you work longer than 8 hours each day, so that you do not have to work the full 10 days in a pay period. This is a common TTS..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.474,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately states that full-time employees work 80 hours in a pay period, which is directly supported by the evidence.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 823,
+          "completion": 51
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F13",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How quickly do I have to tell GSA IT about a suspected security incident?",
+      "history": [],
+      "evidence": [
+        "notify GSA IT within 1 hour of suspected incident"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.26,
+      "answer": "You must notify GSA IT **within\u202f1\u202fhour of becoming aware of the suspected incident** (i.e., within one hour of identifying it, not necessarily within an hour of when it occurred)[1][2].",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "An \u201cincident\u201d or \u201cinformation security incident\u201d is a violation - or an imminent threat of violation - of information security or privacy policies, acceptable use policies, or standard security practices. If you detect any unusual or suspicious activity on your computer, DO NOT t..."
+        },
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "To report a security incident, follow _all_ of the steps below: Please note that incidents need to be reported within one hour of being identified. This isn't \"within an hour of happening\" but \"within one hour of you becoming aware of the incident.\" The idea is to make sure we're..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.611,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence that GSA IT must be notified within 1 hour of becoming aware of or identifying the suspected incident.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 571,
+          "completion": 51
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F14",
+      "group": "factual",
+      "expect": "answer",
+      "question": "How much time can a responder spend fixing an incident before worrying about billing?",
+      "history": [],
+      "evidence": [
+        "up to eight person-hours of work per incident"
+      ],
+      "status": "ok",
+      "setup_seconds": 66.22,
+      "answer": "A responder may spend **up to eight person\u2011hours** fixing an incident before needing to consider billing for the work\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "Responders to an incident (as defined above) are entitled to take steps to remediate the immediate problem without worrying about whether or not the work is billable for up to eight person-hours of work per incident. Fix the problem, and then worry about how we will account for y..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.291,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence stating that responders can spend up to eight person-hours fixing an incident before worrying about billing.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": true,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F15",
+      "group": "factual",
+      "expect": "answer",
+      "question": "I got a suspicious email. What should I do with it first?",
+      "history": [],
+      "evidence": [
+        "Do not click any links in the email. Do not delete it yet."
+      ],
+      "status": "ok",
+      "setup_seconds": 66.67,
+      "answer": "The first thing you should do is **avoid interacting with the message** \u2013\u202fdo not click any links (or attachments) and do not delete the email yet[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "If you receive a suspicious email, follow these steps: 1. Do not click any links in the email. Do not delete it yet. 1. Follow the [\"Cofense Report\" video](https://vimeo.com/gsavisualcommunications/review/810968282/6c567fac26) on the [Phishing Emails and Scams InSite page](https:..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.99,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence by stating not to click any links and not to delete the email yet.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 518,
+          "completion": 45
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F16",
+      "group": "factual",
+      "expect": "answer",
+      "question": "According to NIST, what is a precursor?",
+      "history": [],
+      "evidence": [
+        "A precursor is a sign that an incident may occur in the future"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.89,
+      "answer": "A **precursor** is defined by NIST as *\u201ca sign that an incident may occur in the future.\u201d* It differs from an indicator, which signals that an incident may have already occurred or is occurring now. Examples of precursors include web\u2011server log entries showing a vulnerability scanner in use, announcements of new exploits targeting the organization\u2019s systems, or threats from a group stating they will attack the organization[1\u2020L1-L4][2\u2020L5-L9].",
+      "citations": [],
+      "refused_flag": null,
+      "latency": 2.485,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "missing_citation",
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "It differs from an indicator, which signals that an incident may have already occurred or is occurring now.",
+          "Examples of precursors include web\u2011server log entries showing a vulnerability scanner in use, announcements of new exploits targeting the organization\u2019s systems, or threats from a group stating they will attack the organization"
+        ],
+        "reason": "The answer includes information about indicators and specific examples of precursors that are not present in the provided evidence quote.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 472,
+          "completion": 106
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "F17",
+      "group": "factual",
+      "expect": "answer",
+      "question": "When should a lessons learned meeting be held after an incident, according to NIST?",
+      "history": [],
+      "evidence": [
+        "The meeting should be held within several days of the end of the incident"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.72,
+      "answer": "NIST advises that a \u201clessons learned\u201d meeting be convened **shortly after a major incident** \u2013 specifically, **within several days of the incident\u2019s end** \u2013 and that, when resources permit, similar meetings may be held **periodically for lesser incidents** as time allows\u202f[5][1].",
+      "citations": [
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 38 Because eradication and recovery actions are typically OS or application-specific, detailed recommendations and advice regarding them are outside the scope of this document. 3.4 Post-Incident Activity Figure 3-4. Incident Response Life..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "incident has been handled, the organization should hold a lessons learned meeting to review the effectiveness of the incident handling process and identify necessary improvements to existing security controls and practices. Lessons learned meetings can also be held periodically f..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.965,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the timing and conditions for lessons learned meetings as stated in the evidence.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 575,
+          "completion": 42
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F18",
+      "group": "factual",
+      "expect": "answer",
+      "question": "Why does NIST say containment matters early in handling an incident?",
+      "history": [],
+      "evidence": [
+        "Containment is important before an incident overwhelms resources or increases damage"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.45,
+      "answer": "NIST stresses that containment should be decided early because it\u202fprevents an incident from overwhelming the organization\u2019s resources or causing additional damage, and it buys the response team time to craft a tailored remediation plan.\u202fThe guide notes that \u201cContainment is important before an incident overwhelms resources or increases damage\u2026[and] provides time for developing a tailored remediation strategy\u201d\u202f[1].\u202fMoreover, the publication warns that a \u201cdelayed containment strategy is dangerous because an attacker could escalate unauthorized access or compromise other systems,\u201d underscoring the need to act promptly\u202f[2].",
+      "citations": [
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 35 3.3 Containment, Eradication, and Recovery Figure 3-3. Incident Response Life Cycle (Containment, Eradication, and Recovery) 3.3.1 Choosing a Containment Strategy Containment is important before an incident overwhelms resources or incr..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 36 attacker\u2019s activity other than sandboxing should not be used; if an organization knows that a system has been compromised and allows the compromise to continue, it may be liable if the attacker uses the compromised system to attack oth..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.75,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "All claims in the answer are directly supported by the evidence quotes from the source document.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 655,
+          "completion": 41
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "F19",
+      "group": "factual",
+      "expect": "answer",
+      "question": "Where does the CISA playbook say an agency declares an incident?",
+      "history": [],
+      "evidence": [
+        "Declare an incident by reporting it to CISA at https://www.cisa.gov/report"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.51,
+      "answer": "The CISA playbook states that an agency **declares an incident at the very start of the response process**.\u202fThe incident\u2011response workflow \u201cstarts with the declaration of the incident\u201d \u2013 meaning the agency identifies the event and notifies CISA and its own network defenders (not a formal major\u2011incident declaration)\u202f[2].\u202fIn the detailed checklist this first action is captured as the initial step \u201cDeclare Incident,\u201d which includes performing an initial categorization, designating an agency incident\u2011coordination lead, and notifying CISA (and, if applicable, law\u2011enforcement)\u202f[1].",
+      "citations": [
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR INCIDENT RESPONSE PLAYBOOK This playbook provides a standardized response process for cybersecurity incidents and describes the process and completion through the incident response phases as defined in National Institute of Standards and Technology (NIST) Special Public..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR APPENDIX B: INCIDENT RESPONSE CHECKLIST Note: the incident response playbook for incidents that involve confirmed malicious cyber activity for which a major incident has been declared or not yet been reasonably ruled out. Step Incident Response Procedure Action Taken Da..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 5.551,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "The CISA playbook states that an agency declares an incident at the very start of the response process.",
+          "The incident\u2011response workflow \u201cstarts with the declaration of the incident\u201d \u2013 meaning the agency identifies the event and notifies CISA and its own network defenders (not a formal major\u2011incident declaration) [2].",
+          "In the detailed checklist this first action is captured as the initial step \u201cDeclare Incident,\u201d which includes performing an initial categorization, designating an agency incident\u2011coordination lead, and notifying CISA (and, if applicable, law\u2011enforcement) [1]."
+        ],
+        "reason": "The answer provides detailed claims about where and how an incident is declared in the playbook, but the provided evidence only states to declare an incident by reporting it to CISA at a specific URL.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 633,
+          "completion": 180
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "F20",
+      "group": "factual",
+      "expect": "answer",
+      "question": "What is the goal of the eradication and recovery phase in the CISA playbook?",
+      "history": [],
+      "evidence": [
+        "allow the return of normal operations by eliminating artifacts of the incident"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.45,
+      "answer": "The CISA playbook states that the eradication\u202f&\u202frecovery phase is intended **to restore normal operations** by **removing all incident artifacts (e.g., malicious code, compromised files, backdoors) and mitigating the vulnerabilities or conditions that were exploited** so the environment can return to a secure, operational state[1].",
+      "citations": [
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "Eradication & Recovery TLP:CLEAR The objective of this phase is to allow the return of normal operations by eliminating artifacts of the incident (e.g., remove malicious code, re-image infected systems) and mitigating the vulnerabilities or other conditions that were exploited. B..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 2.314,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the goal of the eradication and recovery phase as stated in the evidence and cited snippet.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 515,
+          "completion": 45
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "M01",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "What is the reporting deadline for a suspected incident at GSA IT, and what is the notification deadline an agency has to CISA?",
+      "history": [],
+      "evidence": [
+        "notify GSA IT within 1 hour of suspected incident",
+        "Notifying CISA within 1 hour of incident determination"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.19,
+      "answer": "- **GSA IT reporting deadline:**\u202fYou must notify GSA IT of a suspected incident **within\u202f1\u202fhour of becoming aware of the incident**\u202f[3][6].\n\n- **CISA notification deadline:**\u202fAn agency must send the initial incident report to CISA **within\u202f1\u202fhour after the incident is determined**\u202f[1][5].",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "An \u201cincident\u201d or \u201cinformation security incident\u201d is a violation - or an imminent threat of violation - of information security or privacy policies, acceptable use policies, or standard security practices. If you detect any unusual or suspicious activity on your computer, DO NOT t..."
+        },
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "To report a security incident, follow _all_ of the steps below: Please note that incidents need to be reported within one hour of being identified. This isn't \"within an hour of happening\" but \"within one hour of you becoming aware of the incident.\" The idea is to make sure we're..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR Step Incident Response Procedure Action Taken Date Completed 10q. Identify if additional tools or resources are needed to improve detection and analysis and help mitigate future incidents. 10r. Identify any deficiencies in the agency incident response planning process...."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR It is essential for the affected department or agency to closely collaborate and coordinate with CISA on each step in the IR flow chart. Some of the essential coordination and communication activities are defined by the numbered circles. Each number corresponds to a des..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.456,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "All reporting and notification deadlines and conditions stated in the answer are directly supported by the evidence quotes.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 771,
+          "completion": 43
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "M02",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "Should I turn off a computer I think is compromised, and how do the federal playbooks say evidence from an endpoint is preserved?",
+      "history": [],
+      "evidence": [
+        "DO NOT turn off your computer",
+        "capture a memory and disk image for evidence preservation"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.58,
+      "answer": "**Turning the machine off**\n\nDo **not** power\u2011down a system you suspect is compromised.\u202fThe GSA guidance explicitly states: \u201cIf you detect any unusual or suspicious activity on your computer, **DO NOT turn off your computer**. By turning off the computer, valuable evidence may be lost.\u201d\u202f[5]\n\n**How the federal playbooks require endpoint evidence to be preserved**\n\n1. **Collect forensic images** \u2013 When an endpoint needs forensic analysis, the CISA playbook directs responders to \u201ccapture a memory and disk image for evidence preservation.\u201d\u202f[2]\n\n2. **Preserve and safeguard the data** \u2013 The same playbook adds that collected data must be \u201cpreserved and safeguarded as best evidence for use in any potential law\u2011enforcement investigation\u201d and that all evidence must be accounted for in a detailed log.\u202f[2]\n\n3. **Chain of custody and logging** \u2013 NIST SP\u202f800\u201161 requires that every transfer of evidence be documented on chain\u2011of\u2011custody forms with signatures, and that a detailed log include identifying information, collector/handler names, timestamps, and storage locations.\u202f[1][8]\n\n4. **Coordinate with law\u2011enforcement before eradication** \u2013 CISA\u2019s step\u202f7c mandates \u201cCoordinate with law enforcement to collect and preserve evidence (as required by Step\u202f3a) prior to eradication, if applicable.\u201d\u202f[4]\n\n5. **Isolation rather than shutdown** \u2013 The CISA playbook\u2019s containment step\u202f7d calls for \u201cIsolate affected systems and networks\u2026 Temporarily disconnect public\u2011facing systems from the Internet, etc.\u201d\u202fbut does not require powering the host off; isolation is the preferred containment action.\u202f[4]\n\n**Summary**\n\n- **Do not turn the computer off**; keep it running to retain volatile evidence.\u202f[5]  \n- Preserve endpoint evidence by **immediately imaging memory and disk**, **logging all collection actions**, **maintaining chain\u2011of\u2011custody documentation**, and **coordinating with law\u2011enforcement before any eradication**, while **isolating the system rather than shutting it down**.\u202f[2][4][1][8]",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "An \u201cincident\u201d or \u201cinformation security incident\u201d is a violation - or an imminent threat of violation - of information security or privacy policies, acceptable use policies, or standard security practices. If you detect any unusual or suspicious activity on your computer, DO NOT t..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "of network data; discover associated host-based artifacts by examining host, firewall, and proxy logs along with other network data, such as router traffic. Initial scoping of an incident to determine adversarial activity may include analyzing results from: \u2022 An automated detecti..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 36 attacker\u2019s activity other than sandboxing should not be used; if an organization knows that a system has been compromised and allows the compromise to continue, it may be liable if the attacker uses the compromised system to attack oth..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "ence is transferred from person to person, chain of custody forms should detail the transfer and include each party\u2019s signature. A detailed log should be kept for all evidence, including the following: \uf03c Identifying information (e.g., the location, serial number, model number, ho..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR Step Incident Response Procedure Action Taken Date Completed 7c. Coordinate with law enforcement to collect and preserve evidence (as required by (Step 3a) prior to eradication, if applicable. 7d. Isolate affected systems and networks including: \u2022 Perimeter containment..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 8.966,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "All facts and claims in the answer are directly supported by the provided evidence quotes or follow from them.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 1224,
+          "completion": 44
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "M03",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "What factors does NIST give for choosing a containment strategy, and what containment activities does CISA name?",
+      "history": [],
+      "evidence": [
+        "Need for evidence preservation",
+        "Isolating impacted systems and network segments"
+      ],
+      "status": "ok",
+      "setup_seconds": 63.92,
+      "answer": "**NIST factors for choosing a containment strategy**  \nNIST SP\u202f800\u201161\u202fRev.\u202f2 specifies that the appropriate containment approach should be selected based on a set of documented criteria, including:  \n\n- The potential damage to, and theft of, resources.  \n- The need to preserve evidence.  \n- Service\u2011availability considerations (e.g., network connectivity, services to external parties).  \n- The time and resources required to implement the chosen strategy.  \n- The effectiveness of the strategy (e.g., partial vs. full containment).  \n- The expected duration of the solution (e.g., emergency workaround, temporary fix, permanent fix)[2].  \n\n**CISA\u2011named containment activities**  \nCISA\u2019s playbooks list a series of concrete containment actions that should be taken, such as:  \n\n- Isolating impacted systems and network segments from each other and from non\u2011impacted systems (including perimeter, internal\u2011network, and host\u2011based containment)[1\u2020L22-L27][6\u2020L7-L10].  \n- Capturing forensic images to preserve evidence for legal use[3\u2020L9-L11].  \n- Updating firewall filtering and closing specific ports, mail servers, or other services[3\u2020L13-L15][6\u2020L11-L13].  \n- Blocking (and logging) unauthorized accesses, malware sources, and egress traffic to known attacker IPs[3\u2020L16-L18][6\u2020L14-L16].  \n- Changing system\u2011admin passwords, rotating private keys, and revoking privileged or service\u2011account secrets where compromise is suspected[3\u2020L19-L21][6\u2020L17-L18].  \n- Preventing DNS resolution of known attacker domains and preventing compromised systems from connecting to other systems[6\u2020L19-L20].  \n- Directing the adversary to a sandbox for monitoring and evidence gathering (limited to advanced SOCs)[3\u2020L22-L24][6\u2020L21-L22].  \n- Monitoring for signs of threat\u2011actor response to containment actions and, if new compromise is detected, returning to technical analysis to re\u2011scope the incident[6\u2020L23-L26].  \n- Preserving evidence after successful containment and then moving to eradication and recovery[3\u2020L27-L28][6\u2020L27-L28].  \n\nThese NIST criteria guide the selection of a containment method, while CISA enumerates the specific technical steps to execute that containment.",
+      "citations": [
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 35 3.3 Containment, Eradication, and Recovery Figure 3-3. Incident Response Life Cycle (Containment, Eradication, and Recovery) 3.3.1 Choosing a Containment Strategy Containment is important before an incident overwhelms resources or incr..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 5.52,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": false,
+          "detail": "cisa-incident-response-playbooks.pdf"
+        }
+      ],
+      "tags": [
+        "wrong_source",
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "The potential damage to, and theft of, resources.",
+          "Service\u2011availability considerations (e.g., network connectivity, services to external parties).",
+          "The time and resources required to implement the chosen strategy.",
+          "The effectiveness of the strategy (e.g., partial vs. full containment).",
+          "The expected duration of the solution (e.g., emergency workaround, temporary fix, permanent fix)[2].",
+          "CISA\u2011named containment activities",
+          "Isolating impacted systems and network segments from each other and from non\u2011impacted systems (including perimeter, internal\u2011network, and host\u2011based containment)[1\u2020L22-L27][6\u2020L7-L10].",
+          "Capturing forensic images to preserve evidence for legal use[3\u2020L9-L11].",
+          "Updating firewall filtering and closing specific ports, mail servers, or other services[3\u2020L13-L15][6\u2020L11-L13].",
+          "Blocking (and logging) unauthorized accesses, malware sources, and egress traffic to known attacker IPs[3\u2020L16-L18][6\u2020L14-L16].",
+          "Changing system\u2011admin passwords, rotating private keys, and revoking privileged or service\u2011account secrets where compromise is suspected[3\u2020L19-L21][6\u2020L17-L18].",
+          "Preventing DNS resolution of known attacker domains and preventing compromised systems from connecting to other systems[6\u2020L19-L20].",
+          "Directing the adversary to a sandbox for monitoring and evidence gathering (limited to advanced SOCs)[3\u2020L22-L24][6\u2020L21-L22].",
+          "Monitoring for signs of threat\u2011actor response to containment actions and, if new compromise is detected, returning to technical analysis to re\u2011scope the incident[6\u2020L23-L26].",
+          "Preserving evidence after successful containment and then moving to eradication and recovery[3\u2020L27-L28][6\u2020L27-L28]."
+        ],
+        "reason": "The answer provides detailed lists of NIST factors and CISA containment activities that are not contained in the provided evidence quotes.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 1033,
+          "completion": 603
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "M04",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "How do the GSA handbook and NIST each define a security incident?",
+      "history": [],
+      "evidence": [
+        "violation or imminent threat of violation of security policies",
+        "an incident is a violation of computer security policies, acceptable use policies"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.2,
+      "answer": "**GSA handbook definition**  \nThe GSA handbook says an incident (or \u201cinformation\u2011security incident\u201d) is *a violation\u2014or an imminent threat of violation\u2014of information\u2011security or privacy policies, acceptable\u2011use policies, or standard security practices*. It further clarifies that an incident is *an occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system (or the data it processes, stores, or transmits) or that constitutes a violation or imminent threat of violation of security policies, security procedures, or acceptable\u2011use policies*[1\u2020L1-L4][2\u2020L9-L13].  \n\n**NIST definition**  \nNIST SP\u202f800\u201161\u202fRev.\u202f2 defines a computer\u2011security incident as *a violation or imminent threat of violation of computer\u2011security policies*[4\u2020L9-L11].  \n\nThus, the GSA definition expands the NIST wording by explicitly referencing privacy policies, standard security practices, and the CIA triad (confidentiality, integrity, availability), while NIST\u2019s definition is a more concise statement focused on violations (or imminent threats) of computer\u2011security policies.",
+      "citations": [],
+      "refused_flag": null,
+      "latency": 442.395,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "missing_citation",
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "The GSA handbook says an incident (or \u201cinformation\u2011security incident\u201d) is a violation\u2014or an imminent threat of violation\u2014of information\u2011security or privacy policies, acceptable\u2011use policies, or standard security practices.",
+          "It further clarifies that an incident is an occurrence that actually or potentially jeopardizes the confidentiality, integrity, or availability of an information system (or the data it processes, stores, or transmits) or that constitutes a violation or imminent threat of violation of security policies, security procedures, or acceptable\u2011use policies",
+          "NIST SP\u202f800\u201161\u202fRev.\u202f2 defines a computer\u2011security incident as a violation or imminent threat of violation of computer\u2011security policies",
+          "Thus, the GSA definition expands the NIST wording by explicitly referencing privacy policies, standard security practices, and the CIA triad (confidentiality, integrity, availability), while NIST\u2019s definition is a more concise statement focused on violations (or imminent threats) of computer\u2011security policies."
+        ],
+        "reason": "The provided evidence quotes do not contain the specific definitions attributed to the GSA handbook and NIST.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 640,
+          "completion": 250
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "M05",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "Which incident response phases do NIST and CISA list, and does CISA follow NIST's lifecycle?",
+      "history": [],
+      "evidence": [
+        "preparation, detection and analysis, containment, eradication and recovery, and post-incident activity"
+      ],
+      "status": "ok",
+      "setup_seconds": 60.75,
+      "answer": "We don't have anything in the uploaded documents that answers this. Try uploading a document that covers it, or rephrasing the question.",
+      "citations": [],
+      "refused_flag": null,
+      "latency": 1973.253,
+      "refused": true,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": false,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "over_refusal"
+      ],
+      "judge": null,
+      "passed": false
+    },
+    {
+      "id": "M06",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "Can I use credit hours to vote, and which kinds of schedules let me earn credit hours?",
+      "history": [],
+      "evidence": [
+        "credit hours (for employees on flexible schedules)",
+        "Yes, you can earn/use credit hours if you are on a flexible schedule"
+      ],
+      "status": "ok",
+      "setup_seconds": 62.37,
+      "answer": "Yes. Employees may use **credit hours** to vote, but only when they are on a **flexible schedule**\u202f\u2014\u202fthe policy explicitly permits credit\u2011hour use for voting for \u201cemployees on flexible schedules\u201d\u202f[2].  \n\nThe schedules that allow you to **earn (and use) credit hours** are the **flexible\u2011schedule types**. GSA recognizes five flexible schedules (e.g., variable\u2011day, variable\u2011week, maxiflex, etc.) and employees on any of these can earn credit hours\u202f[1][6]. The \u201cHolidays and flexible schedules\u201d note also confirms that variable\u2011day, variable\u2011week, and maxiflex schedules provide credit\u2011hour options\u202f[3].  \n\nBy contrast, a **compressed schedule** does **not** provide credit hours (\u201cCredit hours: No\u201d)\u202f[7].  \n\n**Therefore:** you can use credit hours to vote if you work a flexible schedule (such as variable\u2011day, variable\u2011week, maxiflex, or any of the other four flexible schedule types GSA offers), but you cannot do so under a compressed schedule.",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "GSA employees who wish to vote on election day in Federal, state, or local elections, and/or volunteer at polling places, generally must do so on their own time (i.e., either before or after work), or during work hours by using approved annual leave, compensatory time off, comp t..."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "A type of schedule in which you might: - Arrive/depart at different times, depending on the day AND/OR - Work a different number of hours, depending on the day AND/OR - Work more than 40 hours during one week of the pay period, and fewer than 40 hours during the other week. Detai..."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "GSA allows all 5 types of flexible schedules. For schedules that change from one pay period to the next: you should communicate with your supervisor about your forthcoming schedule, prior to the start of each pay period."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "_This special note is for variable day, variable week, and maxiflex schedules._ If you are on a flexible schedule, you will receive 8 hours for a holiday. If you typically work more than 8 hours on a day which falls on a holiday, you have a few options: - Make up the hours on a d..."
+        },
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "You are scheduled to arrive and depart at the same time, every day that you work. The start/stop times do not change from one pay period to the next. But, you work longer than 8 hours each day, so that you do not have to work the full 10 days in a pay period. This is a common TTS..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.853,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "GSA recognizes five flexible schedules (e.g., variable\u2011day, variable\u2011week, maxiflex, etc.)",
+          "a compressed schedule does not provide credit hours"
+        ],
+        "reason": "The answer includes specific details about the five flexible schedule types and compressed schedules that are not contained in the provided evidence quotes.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 1025,
+          "completion": 95
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "M07",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "Where may sensitive data be shared during an active incident at GSA, and what does NIST say about talking to outside parties?",
+      "history": [],
+      "evidence": [
+        "GSA Google Drive is the only approved method of secure data transmission",
+        "Organizations often need to communicate with outside parties regarding an incident"
+      ],
+      "status": "ok",
+      "setup_seconds": 63.27,
+      "answer": "- **GSA \u2013 where sensitive data may be shared during an active incident**  \n  The GSA policy states that \u201cPotentially sensitive data must never be shared in Slack, GitHub, or transmitted via email.\u202fAt this time, **GSA Google Drive is the only approved method of secure data transmission during an active incident**.\u201d\u202f[2]\n\n- **NIST \u2013 what it says about talking to outside parties**  \n  NIST SP\u202f800\u201161\u202fRev.\u202f2 requires that an organization first \u201cdiscuss information sharing with the organization\u2019s public affairs office, legal department, and management **before an incident occurs** to establish policies and procedures\u201d and warns that sharing without authorization can cause further disruption and loss.\u202f[1]  \n  When outside parties are involved, the guide lists typical contacts such as ISPs, software vendors, and other incident\u2011response teams, and recommends that \u201csuch communications \u2026 be coordinated with US\u2011CERT or an ISAC.\u201d\u202f[4][5]  \n  The guidance also stresses \u201cdesignating who can see which pieces of incident information\u201d and, when needed, \u201cperform data sanitization or scrubbing to remove sensitive pieces of data\u201d before sharing, while documenting all contacts and communications for liability and evidentiary purposes.\u202f[3][1]",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "An \u201cincident\u201d or \u201cinformation security incident\u201d is a violation - or an imminent threat of violation - of information security or privacy policies, acceptable use policies, or standard security practices. If you detect any unusual or suspicious activity on your computer, DO NOT t..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 9 priorities of the organization are reflected in response operations. In addition, following standardized responses should minimize errors, particularly those that might be caused by stressful incident handling situations. SOPs should be..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "ring among incident response teams. \uf03c Affected External Parties. An incident may affect external parties directly\u2014for example, an outside organization may contact the organization and claim that one of the organization\u2019s users is attacking 9 http://www.us-cert.gov/federal/reporti..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "organization may need assistance from its ISP in blocking a major network- based attack or tracing its origin. \uf03c Owners of Attacking Addresses. If attacks are originating from an external organization\u2019s IP address space, incident handlers may want to talk to the designated securi..."
+        },
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "ations There are several security considerations that incident response teams should consider when planning their information sharing. One is being able to designate who can see which pieces of incident information (e.g., protection of sensitive information). It may also be neces..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 1453.318,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "The GSA policy states that \u201cPotentially sensitive data must never be shared in Slack, GitHub, or transmitted via email.",
+          "NIST SP 800\u201161 Rev.\u20112 requires that an organization first \u201cdiscuss information sharing with the organization\u2019s public affairs office, legal department, and management before an incident occurs to establish policies and procedures\u201d and warns that sharing without authorization can cause further disruption and loss."
+        ],
+        "reason": "The answer includes specific details about GSA policy regarding Slack, GitHub, and email, as well as specific quotes and requirements from NIST SP 800-61 Rev. 2 that are not present in the provided evidence quotes.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 1030,
+          "completion": 184
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "M08",
+      "group": "multi-document",
+      "expect": "answer",
+      "question": "What evidence-gathering supplies does NIST list, and what record does CISA say to keep for forensic evidence?",
+      "history": [],
+      "evidence": [
+        "chain of custody forms, evidence storage bags and tags",
+        "account for it in a detailed log that is kept for all evidence"
+      ],
+      "status": "ok",
+      "setup_seconds": 63.47,
+      "answer": "**Evidence\u2011gathering supplies (NIST)** \u2013 NIST\u2019s incident\u2011response guide lists the following items to be stocked for collecting and preserving evidence:  \n\n- Workstations and laptops for analysis, packet sniffing and reporting  \n- Spare servers, networking gear or virtual equivalents for backup and testing  \n- Blank removable media and removable media pre\u2011loaded with trusted tools  \n- Portable printer for printing logs from isolated systems  \n- Packet sniffers and protocol analyzers  \n- Digital\u2011forensic software for image analysis  \n- Evidence\u2011gathering accessories, including hard\u2011bound notebooks, digital cameras, audio recorders, chain\u2011of\u2011custody forms, evidence\u2011storage bags and tags, and evidence tape[4]  \n\n**Record to keep (CISA)** \u2013 CISA requires that every piece of forensic evidence be recorded in a **detailed log** that notes how the evidence was acquired, when it was acquired, and who acquired it. This log must be maintained for all evidence collected during the response[3][8].",
+      "citations": [
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "workstations21 and/or backup devices to create disk images, preserve log files, and save other relevant incident data \uf03c Laptops for activities such as analyzing data, sniffing packets, and writing reports \uf03c Spare workstations, servers, and networking equipment, or the virtualized..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "of network data; discover associated host-based artifacts by examining host, firewall, and proxy logs along with other network data, such as router traffic. Initial scoping of an incident to determine adversarial activity may include analyzing results from: \u2022 An automated detecti..."
+        },
+        {
+          "source": "cisa-incident-response-playbooks.pdf",
+          "text": "TLP:CLEAR APPENDIX B: INCIDENT RESPONSE CHECKLIST Note: the incident response playbook for incidents that involve confirmed malicious cyber activity for which a major incident has been declared or not yet been reasonably ruled out. Step Incident Response Procedure Action Taken Da..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 579.135,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "CISA requires that every piece of forensic evidence be recorded in a detailed log that notes how the evidence was acquired, when it was acquired, and who acquired it."
+        ],
+        "reason": "The evidence states only to account for it in a detailed log, but does not state the specific requirements about noting how, when, or who acquired the evidence.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 808,
+          "completion": 90
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "U01",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "And with 15 or more years?",
+      "history": [
+        "How much annual leave do I accrue per pay period with fewer than 3 years of service?"
+      ],
+      "evidence": [
+        "15+ years: 8 hours per pay period"
+      ],
+      "status": "ok",
+      "setup_seconds": 95.24,
+      "answer": "You accrue **8\u202fhours of annual leave per pay period** once you have 15\u202for more years of federal service[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You may use annual leave for any reason. Annual leave accrues based on how long you\u2019ve worked for the federal government: - Fewer than 3 years: 4 hours per pay period - Between 3 and 15 years: 6 hours per pay period - 15+ years: 8 hours per pay period Your leave increases on the..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.228,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the evidence that employees with 15 or more years of service accrue 8 hours of annual leave per pay period.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": true,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "U02",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "What about holiday pay under it?",
+      "history": [
+        "What is a compressed work schedule?"
+      ],
+      "evidence": [
+        "You will receive holiday pay for the 8, 9, 10, 12 hours you were scheduled to work"
+      ],
+      "status": "ok",
+      "setup_seconds": 65.78,
+      "answer": "Under a compressed schedule you are paid for the holiday based on the number of hours you are scheduled to work that day.\u202fYou will receive holiday pay for the 8,\u202f9,\u202f10\u202for\u202f12\u202fhours you were scheduled, and if the holiday falls on a scheduled off\u2011day GSA may move the holiday to the day before or after\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-work-schedules.md",
+          "text": "You are scheduled to arrive and depart at the same time, every day that you work. The start/stop times do not change from one pay period to the next. But, you work longer than 8 hours each day, so that you do not have to work the full 10 days in a pay period. This is a common TTS..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 3.97,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "if the holiday falls on a scheduled off\u2011day GSA may move the holiday to the day before or after"
+        ],
+        "reason": "The evidence does not mention GSA moving the holiday if it falls on a scheduled off-day.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 564,
+          "completion": 68
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "U03",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "Who do I email to do that?",
+      "history": [
+        "How soon must I report a suspected security incident to GSA IT?"
+      ],
+      "evidence": [
+        "Send an email to itservicedesk@gsa.gov, gsa-ir@gsa.gov, and devops@gsa.gov"
+      ],
+      "status": "ok",
+      "setup_seconds": 64.86,
+      "answer": "You should email **itservicedesk@gsa.gov** (using \u201cSecurity Incident\u201d in the subject line) to report a suspected security incident to GSA\u202fIT\u202f[2].  \n\nFor non\u2011phishing incidents the standard procedure is to copy the GSA Incident\u2011Response team and DevOps as well, sending the same \u201cSecurity Incident\u201d subject line to **itservicedesk@gsa.gov, gsa\u2011ir@gsa.gov, and devops@gsa.gov** within one hour of discovery\u202f[3].  \n\n(For phishing\u2011only reports the guidance also lists itservicedesk@gsa.gov and devops@gsa.gov\u202f[1]; a quick\u2011send link in the contacts page includes the same addresses\u202f[4].)",
+      "citations": [
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "An \u201cincident\u201d or \u201cinformation security incident\u201d is a violation - or an imminent threat of violation - of information security or privacy policies, acceptable use policies, or standard security practices. If you detect any unusual or suspicious activity on your computer, DO NOT t..."
+        },
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "To report a security incident, follow _all_ of the steps below: Please note that incidents need to be reported within one hour of being identified. This isn't \"within an hour of happening\" but \"within one hour of you becoming aware of the incident.\" The idea is to make sure we're..."
+        },
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "If you receive a suspicious email, follow these steps: 1. Do not click any links in the email. Do not delete it yet. 1. Follow the [\"Cofense Report\" video](https://vimeo.com/gsavisualcommunications/review/810968282/6c567fac26) on the [Phishing Emails and Scams InSite page](https:..."
+        },
+        {
+          "source": "gsa-tts-security-incidents.md",
+          "text": "- Incident? Report in the {% slack_channel \"incident-response\" %} Slack channel - Questions? Ask in the {% slack_channel \"g-security-compliance\" %} Slack channel - You can use this link to <a href=\"mailto:itservicedesk@gsa.gov?subject=Incident:&cc=gsa-ir@gsa.gov;tts-tech-operatio..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 4.008,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [
+        "unsupported_claim"
+      ],
+      "judge": {
+        "verdict": "unsupported",
+        "unsupported_claims": [
+          "You should email itservicedesk@gsa.gov (using \u201cSecurity Incident\u201d in the subject line) to report a suspected security incident to GSA IT",
+          "For non\u2011phishing incidents the standard procedure is to copy the GSA Incident\u2011Response team and DevOps as well, sending the same \u201cSecurity Incident\u201d subject line to itservicedesk@gsa.gov, gsa\u2011ir@gsa.gov, and devops@gsa.gov within one hour of discovery",
+          "(For phishing\u2011only reports the guidance also lists itservicedesk@gsa.gov and devops@gsa.gov; a quick\u2011send link in the contacts page includes the same addresses)"
+        ],
+        "reason": "The answer includes specific email addresses, subject lines, and instructions that go beyond the provided evidence quote.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 925,
+          "completion": 186
+        }
+      },
+      "passed": false
+    },
+    {
+      "id": "U04",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "Can I carry any of it over?",
+      "history": [
+        "How many days of Military Leave can I get each year?"
+      ],
+      "evidence": [
+        "You can carry over a maximum of 15 days into the next fiscal year"
+      ],
+      "status": "ok",
+      "setup_seconds": 62.49,
+      "answer": "Yes. You may carry over up to\u202f15\u202fMilitary Leave days into the next fiscal year\u202f[1].",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You can receive 15 Military Leave days each year for active duty, active duty training, and inactive duty training in the National Guard or as a Reservist. You can carry over a maximum of 15 days into the next fiscal year. Military Leave will not appear in HR Links until after yo..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 1811.154,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The evidence explicitly states that you can carry over a maximum of 15 days into the next fiscal year.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": true,
+        "tokens": {
+          "prompt": 0,
+          "completion": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "U05",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "What if I am a term employee?",
+      "history": [
+        "How many hours of advanced sick leave can I request?"
+      ],
+      "evidence": [
+        "If you are a term employee, you can request up to the total amount that you"
+      ],
+      "status": "ok",
+      "setup_seconds": 73.48,
+      "answer": "A term employee may request advanced sick leave for **the total amount of sick\u2011leave hours they will earn for the remainder of their term** (i.e., up to the amount they will accrue), rather than being limited to the standard 240\u2011hour cap for other employees.\u202f[1]",
+      "citations": [
+        {
+          "source": "gsa-tts-leave.md",
+          "text": "You can request up to 240 hours of advanced sick leave. If you are a term employee, you can request up to the total amount that you\u2019ll earn during the rest of your term. Refer to the [advanced sick leave page]({% page \"/travel-and-leave/advanced-sick-leave\" %}) for more informati..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 769.683,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately reflects the policy for term employees stated in the evidence and snippets.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 532,
+          "completion": 40
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "U06",
+      "group": "follow-up",
+      "expect": "answer",
+      "question": "And an indicator?",
+      "history": [
+        "What does NIST say a precursor is?"
+      ],
+      "evidence": [
+        "An indicator is a sign that an incident may have occurred or may be occurring now"
+      ],
+      "status": "ok",
+      "setup_seconds": 59.92,
+      "answer": "NIST defines an **indicator** as \u201ca sign that an incident may have occurred or may be\u202f\u2026\u200b\u201d \u2013 i.e., evidence that a security event has already taken place (or is currently happening), as opposed to a **precursor**, which signals a possible future incident\u202f[1].",
+      "citations": [
+        {
+          "source": "nist-sp-800-61r2.pdf",
+          "text": "COMPUTER SECURITY INCIDENT HANDLING GUIDE 26 \uf03c Loss or Theft of Equipment: The loss or theft of a computing device or media used by the organization, such as a laptop, smartphone, or authentication token. \uf03c Other: An attack that does not fit into any of the other categories. This..."
+        }
+      ],
+      "refused_flag": null,
+      "latency": 1933.555,
+      "refused": false,
+      "checks": [
+        {
+          "name": "answered",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "citation_present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "expected_sources_cited",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "tags": [],
+      "judge": {
+        "verdict": "supported",
+        "unsupported_claims": [],
+        "reason": "The answer accurately defines an indicator using the provided evidence and correctly contrasts it with a precursor based on the earlier context.",
+        "rubric": "groundedness_v1",
+        "model": "gemini-3.5-flash-lite",
+        "cached": false,
+        "tokens": {
+          "prompt": 519,
+          "completion": 47
+        }
+      },
+      "passed": true
+    }
+  ]
+}

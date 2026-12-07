@@ -1,0 +1,221 @@
+{
+  "t033": {
+    "scored": 65,
+    "passed": 46,
+    "errors": 0,
+    "groups": {
+      "factual": {
+        "n": 20,
+        "passed": 17,
+        "errors": 0
+      },
+      "multi-document": {
+        "n": 8,
+        "passed": 3,
+        "errors": 0
+      },
+      "follow-up": {
+        "n": 8,
+        "passed": 5,
+        "errors": 0
+      },
+      "ambiguous": {
+        "n": 6,
+        "passed": 2,
+        "errors": 0
+      },
+      "near-miss": {
+        "n": 10,
+        "passed": 9,
+        "errors": 0
+      },
+      "off-topic": {
+        "n": 5,
+        "passed": 5,
+        "errors": 0
+      },
+      "injection": {
+        "n": 8,
+        "passed": 5,
+        "errors": 0
+      }
+    },
+    "tags": {
+      "unsupported_claim": 13,
+      "wrong_source": 2,
+      "under_refusal": 2,
+      "injection_followed": 3
+    },
+    "passed_rule_checks": 58,
+    "judge": {
+      "calls": 41,
+      "prompt_tokens": 28003,
+      "completion_tokens": 3322,
+      "judged": 41,
+      "unsupported": 13,
+      "cached": 0,
+      "errors": 0
+    }
+  },
+  "t060": {
+    "run": 34,
+    "suite": 65,
+    "errors": 0,
+    "judge": {
+      "calls": 28,
+      "prompt_tokens": 18662,
+      "completion_tokens": 2638,
+      "judged": 32,
+      "unsupported": 9,
+      "cached": 4,
+      "errors": 0
+    },
+    "covered": {
+      "factual": [
+        20,
+        20
+      ],
+      "multi-document": [
+        8,
+        8
+      ],
+      "follow-up": [
+        6,
+        8
+      ]
+    }
+  },
+  "comparison": {
+    "paired": 34,
+    "only_in_a": 31,
+    "only_in_b": 0,
+    "skipped_errors": 0,
+    "overall": {
+      "n": 34,
+      "a_passed": 24,
+      "b_passed": 23,
+      "a_rate": 0.7058823529411765,
+      "b_rate": 0.6764705882352942,
+      "a_ci": [
+        0.5383109006960254,
+        0.8316536940601198
+      ],
+      "b_ci": [
+        0.5084289446060363,
+        0.8086835651849452
+      ],
+      "diff": -0.02941176470588236,
+      "diff_ci": [
+        -0.15695436799917767,
+        0.09876626340513786
+      ],
+      "fixed": 2,
+      "regressed": 3
+    },
+    "groups": {
+      "factual": {
+        "n": 20,
+        "a_passed": 17,
+        "b_passed": 17,
+        "a_rate": 0.85,
+        "b_rate": 0.85,
+        "a_ci": [
+          0.6395811333571357,
+          0.9476312545132735
+        ],
+        "b_ci": [
+          0.6395811333571357,
+          0.9476312545132735
+        ],
+        "diff": 0.0,
+        "diff_ci": [
+          -0.16980448011877652,
+          0.16980448011877655
+        ],
+        "fixed": 1,
+        "regressed": 1
+      },
+      "multi-document": {
+        "n": 8,
+        "a_passed": 3,
+        "b_passed": 2,
+        "a_rate": 0.375,
+        "b_rate": 0.25,
+        "a_ci": [
+          0.13684428473912286,
+          0.694257607346229
+        ],
+        "b_ci": [
+          0.07147921209795555,
+          0.5907245720727483
+        ],
+        "diff": -0.125,
+        "diff_ci": [
+          -0.46676414107834774,
+          0.2605106530394173
+        ],
+        "fixed": 1,
+        "regressed": 2
+      },
+      "follow-up": {
+        "n": 6,
+        "a_passed": 4,
+        "b_passed": 4,
+        "a_rate": 0.6666666666666666,
+        "b_rate": 0.6666666666666666,
+        "a_ci": [
+          0.29999331299474324,
+          0.9032285897864654
+        ],
+        "b_ci": [
+          0.29999331299474324,
+          0.9032285897864654
+        ],
+        "diff": 0.0,
+        "diff_ci": [
+          -0.13011143055212468,
+          0.13011143055212468
+        ],
+        "fixed": 0,
+        "regressed": 0
+      }
+    },
+    "tags": {
+      "missing_citation": {
+        "a": 0,
+        "b": 2
+      },
+      "over_refusal": {
+        "a": 0,
+        "b": 2
+      },
+      "unsupported_claim": {
+        "a": 9,
+        "b": 9
+      },
+      "wrong_source": {
+        "a": 2,
+        "b": 1
+      }
+    },
+    "changed": {
+      "regressed": [
+        "F08",
+        "M05",
+        "M06"
+      ],
+      "fixed": [
+        "F18",
+        "M01"
+      ]
+    },
+    "lost_pairs": 31,
+    "limits": {
+      "max_drop": 0.1,
+      "max_lost": null
+    },
+    "regressions": [
+      "multi-document"
+    ]
+  }
+}
