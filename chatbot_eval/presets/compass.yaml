@@ -1,0 +1,29 @@
+name: compass
+type: http
+base_url: http://127.0.0.1:8000
+health: /health
+documents:
+  path: /documents
+  field: file
+ask:
+  path: /ask
+  field: question
+response:
+  answer: answer
+  citations: citations
+  citation_source: filename
+  citation_text: snippet
+# Compass sets grounded=false for any answer without citations, not only for
+# refusals, so the flag is left unmapped and refusals are read from the text.
+timeout: 120
+concurrency: 1
+# Compass keeps chat history per session and rewrites every question after the
+# first, so each case gets a fresh cookie jar and its own upload.
+isolation: per_case
+retry:
+  on_503: 2
+  on_429: 6
+  backoff: 2.0
+  max_wait: 600
+refusal_patterns:
+  - "^we don't have anything in the uploaded documents"

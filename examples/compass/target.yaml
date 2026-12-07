@@ -1,0 +1,5 @@
+preset: compass
+# Documents are uploaded into every fresh session, so Compass is tested on
+# exactly these five files.
+documents:
+  dir: docs
