@@ -9,20 +9,32 @@
     "cases": 34,
     "scored": 34,
     "errors": 0,
+    "rule_passed": 29,
+    "judged": 32,
+    "judge_flagged": 9,
     "passed": 23,
     "groups": {
       "factual": {
         "n": 20,
+        "rule_passed": 18,
+        "judged": 19,
+        "judge_flagged": 2,
         "passed": 17,
         "errors": 0
       },
       "multi-document": {
         "n": 8,
+        "rule_passed": 5,
+        "judged": 7,
+        "judge_flagged": 5,
         "passed": 2,
         "errors": 0
       },
       "follow-up": {
         "n": 6,
+        "rule_passed": 6,
+        "judged": 6,
+        "judge_flagged": 2,
         "passed": 4,
         "errors": 0
       }
@@ -34,6 +46,17 @@
       "wrong_source": 1
     },
     "fix_first": [
+      {
+        "tag": "over_refusal",
+        "count": 2,
+        "severity": 2,
+        "score": 4,
+        "cases": [
+          "F08",
+          "M05"
+        ],
+        "judge": false
+      },
       {
         "tag": "unsupported_claim",
         "count": 9,
@@ -49,7 +72,8 @@
           "M08",
           "U02",
           "U03"
-        ]
+        ],
+        "judge": true
       },
       {
         "tag": "missing_citation",
@@ -59,17 +83,8 @@
         "cases": [
           "F16",
           "M04"
-        ]
-      },
-      {
-        "tag": "over_refusal",
-        "count": 2,
-        "severity": 2,
-        "score": 4,
-        "cases": [
-          "F08",
-          "M05"
-        ]
+        ],
+        "judge": true
       },
       {
         "tag": "wrong_source",
@@ -78,7 +93,8 @@
         "score": 3,
         "cases": [
           "M03"
-        ]
+        ],
+        "judge": true
       }
     ],
     "suite_cases": 65

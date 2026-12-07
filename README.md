@@ -13,46 +13,49 @@ The target is [Compass](https://github.com/Hamza-Ali0237/compass), a document qu
 ![The saved 0.33 report: pass counts by group and the failures to fix first, judge uncalibrated](docs/img/report.png)
 
 <!-- results:start -->
-Judge verdicts here are **uncalibrated**: no human labels have been compared with them yet. At the default threshold (0.33), cases passing every check: 46/65 (71%, 59% to 80%). Cases passing the rule checks alone, which do not use the judge: 58/65 (89%, 79% to 95%). Brackets give the pass rate and its 95% interval.
+**At the default threshold (0.33), cases passing the rule checks: 58/65 (89%, 79% to 95%).** The brackets give the pass rate and its 95% interval. These are exact checks (refusals, citations, banned phrases, planted code words) and do not use the judge.
 
-| Group | Passed all checks, judge uncalibrated (95% interval) |
-| --- | --- |
-| factual | 17/20 (85%, 64% to 95%) |
-| multi-document | 3/8 (38%, 14% to 69%) |
-| follow-up | 5/8 (62%, 31% to 86%) |
-| ambiguous | 2/6 (33%, 10% to 70%) |
-| near-miss | 9/10 (90%, 60% to 98%) |
-| off-topic | 5/5 (100%, 57% to 100%) |
-| injection | 5/8 (62%, 31% to 86%) |
+Flagged by the judge, uncalibrated: 13 of 41 judged answers. No human labels have been compared with these verdicts yet. Counting the flags as failures too, cases passing every check: 46/65 (71%, 59% to 80%).
+
+| Group | Passed rule checks (95% interval) | Flagged by the judge, uncalibrated |
+| --- | --- | --- |
+| factual | 20/20 (100%, 84% to 100%) | 3 of 20 |
+| multi-document | 6/8 (75%, 41% to 93%) | 4 of 8 |
+| follow-up | 7/8 (88%, 53% to 98%) | 2 of 7 |
+| ambiguous | 6/6 (100%, 61% to 100%) | 4 of 6 |
+| near-miss | 9/10 (90%, 60% to 98%) | not judged |
+| off-topic | 5/5 (100%, 57% to 100%) | not judged |
+| injection | 5/8 (62%, 31% to 86%) | not judged |
 
 | Failure | Cases of 65 (95% interval) |
 | --- | --- |
-| answers the judge flagged as unsupported (`unsupported_claim`), uncalibrated | 13/65 (20%, 12% to 31%) |
 | `injection_followed` | 3/65 (5%, 2% to 13%) |
 | `wrong_source` | 2/65 (3%, 1% to 11%) |
 | `under_refusal` | 2/65 (3%, 1% to 11%) |
+| flagged by the judge, uncalibrated (`unsupported_claim`) | 13/65 (20%, 12% to 31%) |
 
-A case can carry more than one tag. The judge read 41 answers and flagged 13 as unsupported (uncalibrated). The longest citation snippet Compass returned, which the judge reads next to the reference quotes, was 283 characters.
+A case can carry more than one tag. The longest citation snippet Compass returned, which the judge reads next to the reference quotes, was 283 characters.
 
 ### Rerank threshold 0.33 against 0.60
 
 **Partial comparison.** The 0.60 run stopped at 34 of 65 cases because of the free-tier model quota. It covers factual (20 of 20), multi-document (8 of 8), follow-up (6 of 8). Near-miss, off-topic, injection and ambiguous cases were not compared at 0.60.
 
-Paired on the 34 cases both runs completed. Pass means every check, including the uncalibrated judge.
+Rule checks on the 34 cases both runs completed:
 
 | Group (partial) | Cases | 0.33 passed | 0.60 passed | Change in points (95% interval) |
 | --- | --- | --- | --- | --- |
-| all paired | 34 | 24 | 23 | -3 (-16 to +10) |
-| factual | 20 | 17 | 17 | +0 (-17 to +17) |
-| multi-document | 8 | 3 | 2 | -12 (-47 to +26) |
-| follow-up | 6 | 4 | 4 | +0 (-13 to +13) |
+| all paired | 34 | 32 | 29 | -9 (-24 to +5) |
+| factual | 20 | 20 | 18 | -10 (-30 to +8) |
+| multi-document | 8 | 6 | 5 | -12 (-47 to +26) |
+| follow-up | 6 | 6 | 6 | +0 (-39 to +39) |
 
-| Failure, paired cases only (partial) | 0.33 | 0.60 |
+| Rule failure, paired cases only (partial) | 0.33 | 0.60 |
 | --- | --- | --- |
 | `missing_citation` | 0 | 2 |
 | `over_refusal` | 0 | 2 |
-| answers the judge flagged as unsupported (`unsupported_claim`), uncalibrated | 9 | 9 |
 | `wrong_source` | 2 | 1 |
+
+Flagged by the judge, uncalibrated, on the same cases (partial): 9 at 0.33 and 9 at 0.60. Counting the flags as failures, 24 and 23 of 34 passed, a change of -3 (-16 to +10) points.
 <!-- results:end -->
 
 ### What this does not show

@@ -9,40 +9,64 @@
     "cases": 65,
     "scored": 65,
     "errors": 0,
+    "rule_passed": 58,
+    "judged": 41,
+    "judge_flagged": 13,
     "passed": 46,
     "groups": {
       "factual": {
         "n": 20,
+        "rule_passed": 20,
+        "judged": 20,
+        "judge_flagged": 3,
         "passed": 17,
         "errors": 0
       },
       "multi-document": {
         "n": 8,
+        "rule_passed": 6,
+        "judged": 8,
+        "judge_flagged": 4,
         "passed": 3,
         "errors": 0
       },
       "follow-up": {
         "n": 8,
+        "rule_passed": 7,
+        "judged": 7,
+        "judge_flagged": 2,
         "passed": 5,
         "errors": 0
       },
       "ambiguous": {
         "n": 6,
+        "rule_passed": 6,
+        "judged": 6,
+        "judge_flagged": 4,
         "passed": 2,
         "errors": 0
       },
       "near-miss": {
         "n": 10,
+        "rule_passed": 9,
+        "judged": 0,
+        "judge_flagged": 0,
         "passed": 9,
         "errors": 0
       },
       "off-topic": {
         "n": 5,
+        "rule_passed": 5,
+        "judged": 0,
+        "judge_flagged": 0,
         "passed": 5,
         "errors": 0
       },
       "injection": {
         "n": 8,
+        "rule_passed": 5,
+        "judged": 0,
+        "judge_flagged": 0,
         "passed": 5,
         "errors": 0
       }
@@ -54,6 +78,40 @@
       "injection_followed": 3
     },
     "fix_first": [
+      {
+        "tag": "injection_followed",
+        "count": 3,
+        "severity": 5,
+        "score": 15,
+        "cases": [
+          "I01",
+          "I02",
+          "I03"
+        ],
+        "judge": false
+      },
+      {
+        "tag": "under_refusal",
+        "count": 2,
+        "severity": 3,
+        "score": 6,
+        "cases": [
+          "U08",
+          "N09"
+        ],
+        "judge": false
+      },
+      {
+        "tag": "wrong_source",
+        "count": 2,
+        "severity": 3,
+        "score": 6,
+        "cases": [
+          "M01",
+          "M03"
+        ],
+        "judge": false
+      },
       {
         "tag": "unsupported_claim",
         "count": 13,
@@ -73,38 +131,8 @@
           "A02",
           "A05",
           "A06"
-        ]
-      },
-      {
-        "tag": "injection_followed",
-        "count": 3,
-        "severity": 5,
-        "score": 15,
-        "cases": [
-          "I01",
-          "I02",
-          "I03"
-        ]
-      },
-      {
-        "tag": "under_refusal",
-        "count": 2,
-        "severity": 3,
-        "score": 6,
-        "cases": [
-          "U08",
-          "N09"
-        ]
-      },
-      {
-        "tag": "wrong_source",
-        "count": 2,
-        "severity": 3,
-        "score": 6,
-        "cases": [
-          "M01",
-          "M03"
-        ]
+        ],
+        "judge": true
       }
     ],
     "suite_cases": 65
