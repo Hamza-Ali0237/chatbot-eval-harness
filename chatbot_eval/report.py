@@ -74,7 +74,7 @@ def build(out: Path, suite: list[Scenario]) -> dict:
     cases = sorted((saved[s.id] for s in suite if s.id in saved), key=lambda c: order[c["id"]])
     result = {
         "meta": meta,
-        "summary": summarize(cases),
+        "summary": {**summarize(cases), "suite_cases": len(suite)},
         "judge": judge_summary(cases),
         "cases": cases,
     }
@@ -82,6 +82,12 @@ def build(out: Path, suite: list[Scenario]) -> dict:
     (out / "summary.md").write_text(markdown(result))
     (out / "report.html").write_text(html_report(result))
     return result
+
+
+def partial_note(s: dict) -> str:
+    if s["cases"] >= s.get("suite_cases", 0):
+        return ""
+    return f"Partial run: {s['cases']} of the {s['suite_cases']} cases in the suite were run."
 
 
 def markdown(r: dict) -> str:
@@ -92,6 +98,7 @@ def markdown(r: dict) -> str:
         f"Cases scored: {s['scored']} of {s['cases']} ({s['errors']} errors, left out of all rates). "
         f"Passed: {pct(s['passed'], s['scored'])}.",
         "",
+        *([partial_note(s), ""] if partial_note(s) else []),
         "## By group",
         "",
         "| Group | Passed | Errors |",
@@ -211,6 +218,7 @@ def html_report(r: dict) -> str:
 <h1>Evaluation of {e(m["target"])}</h1>
 <p class="sub">{s["passed"]} of {s["scored"]} scored cases passed. {s["errors"]} cases errored and are left out of every rate. Started {e(m["started"])}.</p>
 {note}
+<p class="sub bad">{partial_note(s)}</p>
 <h2>By group</h2><table><tr><th>Group</th><th>Passed</th><th>95% interval</th><th>Errors</th></tr>{grows}</table>
 <h2>Fix first</h2><p class="sub">Ordered by count times severity.</p>
 <table><tr><th>Failure</th><th>Cases</th><th>Severity</th><th>Meaning</th><th>Case ids</th></tr>{frows}</table>

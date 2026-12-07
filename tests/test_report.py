@@ -99,3 +99,10 @@ def test_html_puts_every_case_row_inside_the_cases_table(tmp_path):
     page = (tmp_path / "report.html").read_text()
     table = page.split('<table id="cases">')[1].split("</table>")[0]
     assert table.count("<tr data-status=") == len(SUITE)
+
+
+def test_a_run_short_of_the_suite_is_marked_partial(tmp_path):
+    run_suite(MockTarget({}, SUITE), SUITE[:5], tmp_path, say=lambda m: None, scorer=make_scorer())
+    report.build(tmp_path, SUITE)
+    note = f"Partial run: 5 of the {len(SUITE)} cases"
+    assert note in (tmp_path / "summary.md").read_text() and note in (tmp_path / "report.html").read_text()
