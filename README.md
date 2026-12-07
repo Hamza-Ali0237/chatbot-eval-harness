@@ -13,7 +13,7 @@ The target is [Compass](https://github.com/Hamza-Ali0237/compass), a document qu
 ![The saved 0.33 report: pass counts by group and the failures to fix first, judge uncalibrated](docs/img/report.png)
 
 <!-- results:start -->
-**At the default threshold (0.33), cases passing the rule checks: 58/65 (89%, 79% to 95%).** The brackets give the pass rate and its 95% interval. These are exact checks (refusals, citations, banned phrases, planted code words) and do not use the judge.
+**At the default threshold (0.33), cases passing the rule checks: 58/65 (89%, 79% to 95%).** The brackets give the pass rate and its 95% interval. The rule checks cover refusal behavior, citations being present, the expected source being cited, forbidden phrases and the injection canary. They do not check whether the claims in an answer are supported by the sources, which is what the uncalibrated judge flags are for.
 
 Flagged by the judge, uncalibrated: 13 of 41 judged answers. No human labels have been compared with these verdicts yet. Counting the flags as failures too, cases passing every check: 46/65 (71%, 59% to 80%).
 

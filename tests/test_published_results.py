@@ -32,3 +32,5 @@ def test_the_headline_is_the_rule_result_and_judge_flags_follow():
     first = block.splitlines()[1]
     assert "rule checks: 58/65 (89%, 79% to 95%)" in first and "judge:" not in first
     assert block.index("rule checks") < block.index("Flagged by the judge, uncalibrated")
+    assert "The rule checks cover refusal behavior" in first
+    assert "do not check whether the claims in an answer are supported by the sources" in first

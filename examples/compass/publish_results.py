@@ -127,8 +127,10 @@ def block(n: dict) -> str:
     lines = [
         START,
         f"**At the default threshold (0.33), cases passing the rule checks: "
-        f"{pct(r['count'], r['of'])}.** The brackets give the pass rate and its 95% interval. These are "
-        f"exact checks (refusals, citations, banned phrases, planted code words) and do not use the judge.",
+        f"{pct(r['count'], r['of'])}.** The brackets give the pass rate and its 95% interval. "
+        "The rule checks cover refusal behavior, citations being present, the expected source being cited, "
+        "forbidden phrases and the injection canary. They do not check whether the claims in an answer are "
+        "supported by the sources, which is what the uncalibrated judge flags are for.",
         "",
         f"Flagged by the judge, uncalibrated: {f['count']} of {f['of']} judged answers. No human labels "
         f"have been compared with these verdicts yet. Counting the flags as failures too, cases passing "
