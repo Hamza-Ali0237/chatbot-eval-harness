@@ -22,7 +22,7 @@ def test_flag_counts_equal_the_cases_each_fault_touches():
         "always_refuse",
         "off_topic",
         "wrong_source",
-        "hallucinate",
+        "made_up_answer",
     ):
         (tag,) = ROWS[name]["expected_tags"]
         assert ROWS[name]["found"][tag] == ROWS[name]["touched"], name

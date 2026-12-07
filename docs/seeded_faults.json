@@ -82,7 +82,7 @@
     "match": true
   },
   {
-    "fault": "hallucinate",
+    "fault": "made_up_answer",
     "touched": 41,
     "expected_tags": [
       "unsupported_claim"
