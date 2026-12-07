@@ -64,6 +64,13 @@ chatbot-eval check --baseline examples/compass/runs/default_033 --candidate exam
 
 The 0.33 run completed all 65 cases. The 0.60 run was stopped at 34 cases (F01 to U06) because of the free-tier model quota: Compass's provider kept returning rate-limit waits and the run was saving about two cases an hour. Saved files are in `examples/compass/results/`, and the comparison there is partial.
 
+The run logs are not committed. These are the two lines from them that the timing notes in `DECISIONS.md` rely on:
+
+```
+stopped on a quota wait (/ask asked for a 1631s wait: Our language model provider is rate limiting us right now. Please try again in a moment.). Run again with --resume.
+done: 21 ok, 0 errors in 11937.7s
+```
+
 To finish the remaining 31 cases later, from the repository root:
 
 ```bash

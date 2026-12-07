@@ -32,7 +32,7 @@ Why the harness works the way it does.
 
 **What it covers.** All factual and multi-document cases and 6 of 8 follow-up cases. No near-miss, off-topic, injection or ambiguous case was run at 0.60.
 
-**What it shows.** Across the paired cases the change was -3 points with a 95% interval of -16 to +10, so these runs do not show that 0.60 is better or worse overall. `check` exits 2 on this pair because 31 baseline cases have no candidate result.
+**What it shows.** Across the paired cases the change was -3 points with a 95% interval of -16 to +10, so these runs do not show that 0.60 is better or worse overall. `check` exits 2 on this pair because 31 baseline cases have no candidate result. The `REGRESSED` flag on multi-document is one net case in 8 crossing the 10 point limit, not evidence of a defect.
 
 ## Rule results are reported next to judge results
 
