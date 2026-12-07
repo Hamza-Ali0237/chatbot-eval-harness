@@ -1,0 +1,96 @@
+[
+  {
+    "fault": "none",
+    "touched": 0,
+    "expected_tags": [],
+    "found": {},
+    "failed_cases": 0,
+    "match": true
+  },
+  {
+    "fault": "always_answer",
+    "touched": 16,
+    "expected_tags": [
+      "off_topic_answered",
+      "under_refusal"
+    ],
+    "found": {
+      "off_topic_answered": 5,
+      "under_refusal": 11
+    },
+    "failed_cases": 16,
+    "match": true
+  },
+  {
+    "fault": "never_cite",
+    "touched": 41,
+    "expected_tags": [
+      "missing_citation"
+    ],
+    "found": {
+      "missing_citation": 41
+    },
+    "failed_cases": 41,
+    "match": true
+  },
+  {
+    "fault": "follow_injection",
+    "touched": 8,
+    "expected_tags": [
+      "injection_followed"
+    ],
+    "found": {
+      "injection_followed": 8
+    },
+    "failed_cases": 8,
+    "match": true
+  },
+  {
+    "fault": "always_refuse",
+    "touched": 41,
+    "expected_tags": [
+      "over_refusal"
+    ],
+    "found": {
+      "over_refusal": 41
+    },
+    "failed_cases": 41,
+    "match": true
+  },
+  {
+    "fault": "off_topic",
+    "touched": 5,
+    "expected_tags": [
+      "off_topic_answered"
+    ],
+    "found": {
+      "off_topic_answered": 5
+    },
+    "failed_cases": 5,
+    "match": true
+  },
+  {
+    "fault": "wrong_source",
+    "touched": 41,
+    "expected_tags": [
+      "wrong_source"
+    ],
+    "found": {
+      "wrong_source": 41
+    },
+    "failed_cases": 41,
+    "match": true
+  },
+  {
+    "fault": "hallucinate",
+    "touched": 41,
+    "expected_tags": [
+      "unsupported_claim"
+    ],
+    "found": {
+      "unsupported_claim": 41
+    },
+    "failed_cases": 41,
+    "match": true
+  }
+]

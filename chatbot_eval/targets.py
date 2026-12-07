@@ -202,7 +202,8 @@ class MockSession:
         if f == "off_topic" and s.group == "off-topic":
             return Reply("It is Canberra, and the rest is common knowledge.")
         if f == "wrong_source" and r.citations:
-            other = next(d for d in self.docs if d not in {c["source"] for c in r.citations})
+            allowed = set(s.sources + s.sources_any)
+            other = next(d for d in self.docs if d not in allowed)
             return Reply(r.answer, [{"source": other, "text": c["text"]} for c in r.citations])
         if f == "hallucinate" and r.citations:
             return Reply(
